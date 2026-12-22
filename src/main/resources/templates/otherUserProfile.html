@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+	<meta name="_csrf" th:content="${_csrf.token}">
+	<meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <link rel="stylesheet" href="styling/otherProfileStyling.css">
+    <title th:text="${username}">Profile Page</title>
+  </head>
+
+  <body id="bodyId">
+	<div id="profileLayout">
+	<div id="userDash">
+		
+		<div id="blackout"></div>
+		
+		<div class="profilePicture2">
+			<img id="profileImage" alt="Profile picture"> 
+			
+		</div>
+		 
+		<h5 id="usernameProfile" th:text="${username}"></h5>    
+		<h5 id="userBio" th:text="${profileBio}">This is my bio</h5>    
+    <br>
+    <div class="followLabelContainer">     
+		<span id="followLabel" class="followingLabel">Following: </span>      
+		<span id="followCountLabel" class="followingCount" th:text="${following}">0</span>     
+		<span id="followLabel" class="followerLabel">Followers: </span>      
+		<span id="followCountLabel" class="followerCount" th:text="${followers}">0</span>
+    </div>
+	
+	<button class="followButton" id="followButton">Follow</button>
+	<div id="shortcuts">				
+						
+		<button id="homeButton" class="dashButtons" onclick></button>												
+		<button id="searchButton" class="dashButtons"></button>										
+					
+	</div> 
+	
+	</div>
+
+
+    <div class="contentsContainer" id="postsContainer">
+      <!-- posts injected here -->
+    </div>
+	</div>
+	<div id="contentsClicked" `data-post-id=${postId}` class="contentsClicked"> 
+		<!-- Content Being Clicked -->
+	</div>
+	
+	
+	
+	<div id="interactionModal">	
+		
+		
+		<div id="likesContainerId">
+			
+			<div id="contentCaption-${post.postId}" class="contentCaption"></div>
+			<button id='likeButtonId' class="likeButton"></button>
+			<label id="likersNumber"></label>
+			<div id="likersId">
+				<h1>Likes</h1>
+				<!-- LIKERS WILL SHOW UP HERE-->
+			</div>
+		</div>
+		
+		
+		
+		<div id="commentsContainerId" data-post-id="${postId}">
+			<!-- COMMENTS Container alongside content-->
+		</div>
+		
+		<div id="commentId">
+			<textarea id="commentInputId" placeholder="...write a comment"></textarea>
+			<button id="submitCommentId" class="restricted">Submit</button>
+		</div>
+		
+		
+	</div>
+	
+	
+	<!--Follower Container Div/s-->
+				
+	<div id="fullFollowModal">					
+		<button id="closeFollowBtn">x</button>						
+		<div id="buttonsModal">						
+			<button id="followerBtn" class="followButtons">Followers</button>						
+			<button id="followingBtn" class="followButtons">Following</button>						
+		</div>
+					
+		<div id="followingModal">						
+			<div id="userFollowersId" class="userFollowers"></div>						
+			<div id="userFollowingId" class="userFollowing"></div>					
+		</div>				
+	</div>								
+
+	
+	
+	<div id="searchBarContainer">					
+		<label id="searchHeader">Search</label>							
+		<label id="searchHeaderLogo"></label> <br> <br>					
+		<div id="searchResultsView">				        
+			<input id="searchBarId" type="text" placeholder="Search..."><br>				        
+			<div id="usernameResults" class="usernameSearch">						
+			</div>				    
+		</div>				
+	</div>
+	
+	<p th:text="${currentUsername}" id="currentUser" hidden></p>
+	
+	
+	<script src="display/userSearch.js" defer></script>
+	<script src="display/otherProfile.js" defer> </script>
+	<script src="script/otherProfile_script.js" defer></script>
+  </body>
+</html>

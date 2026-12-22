@@ -1,0 +1,402 @@
+
+/* Registration Container Styling begins here */
+
+
+
+
+
+/* Profile Styling begins here */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+
+.item {
+      position: absolute;
+      inset: 0;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      opacity: 0;
+      transition: opacity 0.8s ease;
+
+      color: white;
+      font-family: 'Verdana';
+      font-weight: bold;
+}
+.item.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.item img {
+	width: 100%;
+	height: 100%;
+	object-fit:fill;
+	display: block;
+	
+}
+
+
+
+.profileHeader{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height:38%;
+    background: linear-gradient(to right, rgb(55, 46, 26), rgb(4, 5, 5));
+    z-index: -1;
+}
+
+.profilePicture2 {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding-top: 20px;
+    background: linear-gradient(to right, rgb(229, 94, 70), rgb(245, 159, 0));
+
+    position: relative;
+    top: 50px;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    box-sizing: border-box;
+	
+	margin-top: 10px;
+    margin-bottom: -6px
+}
+
+#usernameProfile {
+    text-align: center;
+    color:white;
+    font-family: Helvetica;
+    font-weight: lighter;
+    font-size:19px;
+    
+}
+
+#userBio {
+    color:white;
+    text-align:center;
+    font-family: Helvetica;
+    font-weight: lighter;
+    margin-top:-20px;
+    margin-bottom: 60px;
+}
+
+.followButton{
+    position: absolute;
+    top: 26%;
+    left: 50%;
+    transform:translateX(-50%);
+
+    
+    margin-top:10px;
+    width: 110px;
+    height:30px;
+
+    border-style:solid;
+    border-radius: 50px;
+    border-width: 0px;
+    background-color:#a5a3a3;
+    
+    font-size: small;
+    color: black;
+    
+
+    transition: all 0.2s ease;
+}
+.followButton:hover{
+	cursor: pointer;
+  
+    color:white;
+    background-color:rgb(32, 32, 32);
+
+
+}
+.followLabelContainer{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+    position:relative;
+    top:0px;
+    left: 50%;
+    transform:translate(-50%);
+	margin-top: 3%;
+
+    text-align: center;
+}
+#followLabel {
+    margin-left:30px;
+    color:rgb(255, 255, 255);
+    font-family:'Helvetica';
+    font-weight: lighter;
+    font-size: 14px;
+}
+
+#followCountLabel{
+    font-family:'Helvetica';
+    font-size:18px;
+    font-weight:lighter;
+    color:rgb(156, 155, 156);
+}
+
+
+
+#editProfile {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+    transform:translateX(-50%);
+    padding: 5px 1px;  
+    
+    border-style:solid;
+    height: 15px;
+    width: 100px;
+    border-radius: 50px;
+
+    font-family: 'Helvetica';
+    font-size: small;
+    text-decoration: none;
+    color:white;
+    text-align: center;
+    background-color:rgb(158, 158, 158);
+    border-color: transparent;
+
+    margin-top:10px;
+    transition: all 0.2s;
+}
+#editProfile:hover{
+    background-color: #1f1e1e;
+    cursor: pointer;
+
+}
+
+
+.yearButton {
+    position: relative;
+    top: 30px;
+    left: 50%;
+
+    transform:translate(-50%, 30%);
+
+    width: 240px;
+    height: 80px;
+    
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 20px;
+    border-color:black;
+
+    background-color:rgb(32, 54, 57);
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Arial';
+    font-weight: bolder;
+    color: rgb(212, 212, 212);
+
+    transition:all 0.3s ease;
+    cursor: pointer;
+}
+.yearButton:hover{
+    background-color:rgb(244, 136, 190);
+    width:260px;
+    height: 100px;
+
+}
+
+.yearButton.active {
+    margin-bottom:50px;
+    background-color:#f8f4f4;
+    color: black;
+    font-size:20px;
+    width:100px;
+    height:50px;
+    left: 5%;
+}
+
+.userPostProfile{
+    font-size:20px;
+    color:#555454;
+    
+}
+.statusPostProfile {
+    font-size: 24px;
+}
+.contentsContainer{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding-top: 100px;
+    padding-left: 30px;
+}
+
+.contentsTest {
+    width: 500px;
+    height: 300px;
+
+    border-width: .2px;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    background-color: #444343;
+
+    font-size: 20px;
+    font-family: 'Arial';
+    color: white;
+
+    transition: all 0.5s ease;
+}
+.contentsTest:hover {
+    cursor:pointer;
+  
+}
+
+/* Settings Page styling begins here */
+.settingsPageBG{
+    background-color:#4a4949;
+}
+.selectionBackground {
+    position: fixed;
+    height:100%;
+    width: 6%;
+    left: 0%;
+    background-color:#393838;
+    z-index: -1;
+}
+
+.userSettingsToggle{
+    position:relative;
+    left:10px;
+    top: 20px;
+    background-color:transparent;
+    border-width: 0;
+
+    font-size: 14px;
+    font-family:'Geneva';
+    background: linear-gradient(to right, rgb(219, 92, 158),rgb(151, 228, 211));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition:all 0.2s ease;
+}
+.userSettingsToggle:hover{
+    background-color: #f8f4f4;
+    left: 20px;
+    cursor: pointer;
+
+}
+.privacySettingsToggle {
+    position: relative;
+    left:10px;
+    top: 20px;
+    background-color:transparent;
+    border-width: 0;
+
+    font-size: 14px;
+    font-family:'Geneva';
+    background: linear-gradient(to right, rgb(219, 92, 158),rgb(151, 228, 211));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition:all 0.2s ease;
+}
+.privacySettingsToggle:hover{
+    background-color: #f8f4f4;
+    left: 20px;
+    cursor: pointer;
+}
+.generalSettingsToggle{
+    position: relative;
+    left:10px;
+    top: 20px;
+    background-color:transparent;
+    border-width: 0;
+
+    font-size: 14px;
+    font-family:'Geneva';
+    background: linear-gradient(to right, rgb(219, 92, 158),rgb(151, 228, 211));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition:all 0.2s ease;
+}
+.generalSettingsToggle:hover{
+    background-color: #f8f4f4;
+    left: 20px;
+    cursor: pointer;
+
+}
+
+
+.userSettingsContainer{
+    position: absolute;
+    left:12%;
+    top:10px;
+    width: 30%;
+}
+.profilePictureSettings {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 3px; /* border thickness */
+    background: linear-gradient(to right, rgb(229, 94, 70), rgb(245, 159, 0));
+
+    position: relative;
+    top: 50px;
+    left: 10%;
+    transform: translate(-50%, -45%);
+    box-sizing: border-box;
+
+    margin-bottom: -6px
+}
+.changeUsernameToggle{
+    position:relative;
+   
+}
+#enterInput{
+    margin-right: 20px;
+}
+#newInput {
+    position:absolute;
+    left: 50%;
+}
+#submitUserButton{
+    position: relative;
+    top:30px;
+    left:40%;
+    margin-bottom: 80px;
+}
+#settingsLabels{
+    font-family: sans-serif;
+    color:rgb(152, 152, 152);
+}
+#toggleButton {
+    position: absolute;
+    left:50%;
+}
+#changeBioTextArea {
+    width:500px;
+    height: 100px;
+}
+#formLabel {
+    font-family: sans-serif;
+    font-size: 15px;
+    color:rgb(255, 255, 255)
+}

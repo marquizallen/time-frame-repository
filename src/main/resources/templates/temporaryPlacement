@@ -1,0 +1,21 @@
+async function loadLikes(postId: number) {
+
+    const res = await fetch(`/api/likersFromProfile/${postId}`, {
+        cache: "no-store"
+    });
+
+    const response: LikesResponse = await res.json();
+
+    const likeButton = document.getElementById(
+        "likeButtonId"
+    ) as HTMLButtonElement;
+
+    likeButton.dataset.postId = String(postId);
+
+    likeButton.classList.toggle(
+        "active",
+        response.likedByCurrentUser
+    );
+
+    renderLikers(response.likers);
+}

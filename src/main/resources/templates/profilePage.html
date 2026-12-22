@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<meta name="_csrf" th:content="${_csrf.token}">
+		<meta name="_csrf_header" th:content="${_csrf.headerName}">
+        <link rel="stylesheet" href="styling/profileStyling.css">
+        <title>Profile page</title>
+    </head>
+        <body style="background-color: rgb(8, 8, 8);" id="profilePageId">
+			<div id="fullProfileViews"> <!-- This div is going to be for laying out two main containers:
+			The user dashboard container and the main post container-->
+			
+			<div id="userDashboard">
+				<div id="blackout"></div>
+			
+				<div class="profilePicture2">
+					<img id="profileImage">
+				</div>            
+				<h5 id="usernameProfile" class="username" th:text = "${username}"></h5>            
+				<h5 id="userBio" th:text="*{profileBio}"></h5> 			
+				                      
+				
+				<div class="followLabelContainer">			
+					<a id="followLabel" class="followingLabel"> Following: </a>			
+					<a id="followCountLabel" th:text="${following}" >*number of following</a>			
+					<a id="followLabel" class="followerLabel"> Followers: </a>			
+					<a id="followCountLabel" th:text="${followers}" >*number of followers</a>			
+				</div>
+				
+				<div class="contentMenuSelection" id="contentMenuSelection">
+						<button id="createStatus"></button>
+						<button id="createMedia"></button>
+						<input type="file" id="fileInput" accept="image/*" style="display:none" >
+				</div>		
+				
+				<div id="shortcuts">				
+					<button id="homeButton" class="dashButtons" onclick></button>				
+					<button id="searchButton" class="dashButtons"></button>				
+					<button id="editProfile" class="dashButtons" href="/settingsPage.html"></button>
+					
+					<form th:action = "@{/logout}" method="post">				
+					<button id="logoutButton" class="dashButtons"></button>
+					</form>
+			
+				</div> 
+			</div>
+		
+			
+			<div id="contentsModal">
+				<div class="contentsContainer" id="postsContainer">
+					<!-- DYNAMIC DIVS will be inserted here --> </div>
+			</div>		
+				
+			<div id="contentsClicked" `data-post-id=${postId}` class="contentsClicked">
+				<!--Contents Being Clicked -->
+			</div>
+			
+			<div id="interactionModal">
+			<div id="likesContainerId">
+				
+				<div id="contentCaption-${post.postId}" class="contentCaption"></div>	
+				<button id="likeButtonId"></button>
+				<label id="likersNumber"></label>
+				<div id="likersId">	
+					<h1>Likes</h1>
+					 <!--Likers will show up here -->
+				</div>
+			</div>
+			
+		 	<div id="commentsContainerId" `data-post-id=${postId}`> 
+				 <!--Comments container, alongside contents -->
+			</div> 
+			
+			<div id="commentId">
+				<textarea id="commentInputId" placeholder="...write a comment"></textarea>
+				<button id="submitCommentId" class="restricted">Submit</button>
+			</div>
+			
+					
+		</div>
+		
+		<!--Follower Container Div/s-->
+			<div id="fullFollowModal">
+					<button id="closeFollowBtn">x</button>
+					<div id="buttonsModal">
+					<button id="followerBtn" class="followButtons">Followers</button>
+					<button id="followingBtn" class="followButtons">Following</button>
+					</div>
+				<div id="followingModal">
+					<div id="userFollowersId" class="userFollowers"></div>
+					<div id="userFollowingId" class="userFollowing"></div>
+				</div>
+			</div>
+			
+			</div>
+			
+		<!--Content creation div/s (Will only toggle is a button is clicked)-->	
+		<div id="statusPostContainer">
+			<textarea class="statusTextArea" id="statusInput" placeholder="What's on your mind?"></textarea><br>
+			<button type="submit" id="postButton">Post</button>
+		    <button type="button" id="cancelButton">Cancel</button> 
+		  	</div>
+			
+
+		     <div class="draftContainerPositioning">	
+				<div id="draftContainerId" class="draftContainer">
+					<!-- Draft contents wll be inserted here -->      
+				</div>
+				<div id="moreSection" style="margin-left: 20px">       
+					<button id="cancelDraft">x</button>        
+					<button id="moreCreateStatus" class="moreContent"></button>    
+					<button id="moreCreateMedia" class="moreContent"></button> 
+					<button id="showFinalizeContentId">✓</button>	
+				</div>		
+			</div>
+			
+			 	 
+			<div id="finalizeContentId" class="finalizeContent">
+	
+				<br>
+				
+				
+				<div id="dateOccuredId">
+		        <h3>Date Occured:</h3>
+				
+				<div id="bcadTimeframe">
+					<textarea id="bcadYearInput">Year in AD/BC</textarea>
+				</div>
+				
+				<div id="gregorianTimeframe">
+					<select id="monthSelect"></select>
+					<select id="daySelect"></select>
+					<textarea id="gregorianYearInput" placeholder="year"></textarea>			
+				</div>
+				</div>
+				
+				<br>
+		        <textarea id="titleInputId" class="titleInput" placeholder="Add a title (optional)"></textarea><br>
+		        <button id="postContentId">Post Content</button> 
+		        <button id="cancelButtonId"> Cancel </button>	
+			</div>
+			
+			<div id="moreStatusContainer">
+					<textarea class="statusTextArea" id="moreStatusInput" placeholder="What's on your mind?"></textarea><br>
+					<button type="submit" id="morePostButton">Post</button>
+					<button type="button" id="moreStatusCancel">Cancel</button> 		
+			</div>
+			
+			<!-- SEARCH USER CONTAINER --> 
+			
+			<div id="searchBarContainer">
+				<label id="searchHeader">Search</label>
+				<label id="searchHeaderLogo"></label> <br> <br>
+				<div id="searchResultsView">
+			        <input id="searchBarId" type="text" placeholder="Search..."><br>
+			        <div id="usernameResults" class="usernameSearch">
+					</div>
+			    </div>
+			</div>
+			
+			
+			<script src ="display/userProfile.js" defer></script>
+			<script src ="script/profilePage_script.js"></script>
+			
+			<script src="display/userSearch.js" defer></script>
+        </body>
+        
+</html>

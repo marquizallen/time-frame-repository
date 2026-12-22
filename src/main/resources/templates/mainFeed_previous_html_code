@@ -1,0 +1,137 @@
+ <!DOCTYPE html>
+<html lang="en" 
+ xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+	<meta name="_csrf" th:content="${_csrf.token}">
+	<meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Main Feed</title>
+    <link rel="stylesheet" href="/styling/mainFeedStyling.css">
+</head>
+<body id="mainFeedContainer" style="background-color: rgb(14, 14, 14);">
+	<div id="fullFeed">	
+	<div id="rightSide">	
+	<h1 id="header">Time Frame®</h1>
+	
+  
+    <div class="userHeader">
+        <div class="profilePicture" id="profilePicture">
+			<img id="profileImage" alt="Profile Image">
+			 
+		</div>
+        <br><br>
+		<div class="userInfos" id="userInfosId">
+        <a href="/profile" class="username" th:text="*{username}" id="usernameId">Username</a> <br> 
+		
+		<label class="userBio" th:text="*{userBio}"> This is my bio bih </label> <br> <br> 
+		<label class="followLabel"> Following: </label> 
+		<a class="followCount" th:text="*{followingCount}"> 23 </a> 
+		
+		<label class="followLabel"> Followers: </label>
+		<a class="followCount" th:text="*{followerCount}"> 100 </a>
+		
+		<br><br><br>
+		<div class="contentMenuSelection" id="contentMenuSelection">
+		<button id="createStatus" class="createBtn"></button>
+		<button id="createMedia" class="createBtn"></button>
+		<input type="file" id="fileInput" accept="image/*" style="display:none" >
+		</div>
+		</div>	
+    </div>
+	
+	
+	<div id="userDashId" class="userDash">
+		
+		<div id="homeDivId" class="dashButton">
+			<span id="homeLogo" class="innerContents"></span>
+			<label class="innerContents">Home</label>
+		</div>
+		
+		<div id="searchDivId" class="dashButton">
+			<span id="searchLogo" class="innerContents"></span>
+			<label class="innerContents">Search</label>
+		</div>
+		
+		<div id="settingsDivId" class="dashButton" href="/settingsPage">
+			<span id="settingsLogo" class="innerContents"></span>
+			<label class="innerContents">Settings</label>
+		</div>	
+		
+		<form id="logoutForm" th:action="@{/logout}" method="post">
+		<div id="logOutDiv" class="dashButton">
+			<span id="logOutLogo" class="innerContents"></span>
+			<label class="innerContents">Log Out</label>
+		</div>
+		</form>
+	</div>
+	</div>
+		
+	
+	<div id="middleSide">					
+   <!---  Feed Section --> 
+    <div class="feedCell">
+	
+        <div class="feedContainer" id="feedContainer">
+             Posts will be dynamically inserted here 
+        </div><br>
+    </div>
+	</div>
+      
+ 
+    <div id="searchBarContainer">
+		<label id="searchHeader">Search</label>
+		<label id="searchHeaderLogo"></label> <br> <br>
+		<div id="searchResultsView">
+        <input id="searchBarId" type="text" placeholder="Search..."><br>
+        <div id="usernameResults" class="usernameSearch">
+		
+		</div>
+		</div>
+    </div>
+</div>
+
+
+	<div id="statusPostContainer">
+	<textarea class="statusTextArea" id="statusInput" placeholder="What's on your mind?"></textarea><br>
+	<button type="submit" id="postButton">Post</button>
+    <button type="button" id="cancelButton">Cancel</button> 
+  	</div>
+	
+
+     <div class="draftContainerPositioning">	
+		<div id="draftContainerId" class="draftContainer">
+			<!-- Draft contents wll be inserted here -->      
+		</div>
+		<div id="moreSection" style="margin-left: 20px">       
+			<button id="cancelDraft">x</button>        
+			<button id="moreCreateStatus" class="moreContent"></button>    
+			<button id="moreCreateMedia" class="moreContent"></button> 
+			<button id="showFinalizeContentId">✓</button>	
+		</div>		
+	</div>
+
+	
+	 	 
+	<div id="finalizeContentId" class="finalizeContent">
+		<label>Select Time Frame: </label>
+		
+		
+		<br>
+        <textarea id="titleInputId" class="titleInput" placeholder="Add a title (optional)"></textarea><br>
+        <button id="postContentId">Post Content</button> 
+        <button id="cancelButtonId"> Cancel </button>	
+	</div>
+
+	
+	<div id="moreStatusContainer">
+		<textarea class="statusTextArea" id="moreStatusInput" placeholder="What's on your mind?"></textarea><br>
+		<button type="submit" id="morePostButton">Post</button>
+		<button type="button" id="moreStatusCancel">Cancel</button> 		
+	</div> 
+    <!-- TypeScript Script -->
+    <script src="display/mainFeed.js" defer></script>
+	<script src="script/mainFeed_script.js" defer></script>
+	<script src="display/userSearch.js" defer></script>
+
+</body>
+</html>

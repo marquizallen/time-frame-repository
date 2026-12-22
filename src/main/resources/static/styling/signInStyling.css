@@ -1,0 +1,206 @@
+/* Sign In Page  */
+.signInPage {
+  background-color: black;
+  display: flex;
+  justify-content: center;
+ 
+}
+
+.mainContainer {
+	opacity: 0;
+    margin-top: 10%;
+
+    display: flex;
+    align-items: center;
+    background-color: black;
+    width: 75%;
+    border-radius: 20px; 
+	gap: 1px;
+
+    padding: 30px;
+	
+	animation: signInEntrance 1.5s ease-in forwards;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 360px;
+}
+#logoLabels {
+    text-align: center;
+    display: flex;
+	flex-direction: column;
+	
+	justify-content: center;
+    
+}
+hr {
+    border:0;
+    background: linear-gradient(to bottom, #8afdff, #b299ec, #f489bf);
+    width: 2px;
+    height: 500px;
+}
+
+
+#labels {
+    font-size: 17px;
+	letter-spacing: 3px;
+    font-family: 'Avenir';
+    color: rgb(255, 255, 255);
+	margin-bottom: 5%;
+	margin-top: 5%;
+}
+
+#signInInput{
+    margin-top: -20px;
+    width: 90%;
+    height: 45px;
+    border-style:solid;
+    border-color:transparent;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-family: 'Verdana';
+    color: rgb(142, 142, 142);
+}
+
+#header {
+    letter-spacing: 10px;
+    font-family:'Noteworthy', serif;
+    font-size:70px;
+
+    background: linear-gradient(90deg, #4fffe2, rgb(219, 144, 244), #ff93c7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+	
+	margin-bottom: 1px;
+    
+}
+
+
+
+#signInButton {
+    margin-top: 50px;
+
+    height: 40px;
+    width: 160px;
+
+    font-size: 20px;
+    font-family: 'Gill Sans';
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 20px;
+    color:#000000;
+
+
+    
+    background-color: rgb(151, 255, 248);
+    transition: all .2s ease;
+
+
+}
+#signInButton:hover{
+    background-color:rgba(216, 150, 185);
+   
+
+    cursor: pointer;
+}
+#signUpLink {
+	text-decoration: none;
+	
+    text-align: center;
+
+    height: 50px;
+    width: 260px;
+    margin-top: 10px;
+    margin-bottom:20px;
+    font-family: 'Avenir';
+    font-size: 20px;
+
+
+    margin-top: 20px;
+    margin-bottom:10px;
+
+    color:#ffffff;
+    
+
+    transition: color .2s ease;
+
+ 
+
+}
+#signUpLink:hover {
+    color:rgb(150, 150, 150);
+    cursor: pointer;
+}
+.mainContainer h1{
+	color:white;
+}
+#frameworks h2 {
+	color: rgb(144, 148, 141);
+	font-size: 20px;
+}
+
+h2 {
+	color: white;
+	font-family: 'Avenir';
+	font-weight: lighter;
+	font-size: 30px;
+}
+
+#stack_logos {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+
+}
+
+#java img {
+	opacity: 0;
+	filter: invert();
+	height: 90px;
+	animation: signInEntrance 1.5s ease-in forwards 0.2s;
+}
+
+#spring img {
+	opacity: 0;
+	filter: invert();
+	height:60px;
+	animation: signInEntrance 1.5s ease-in forwards 0.4s;
+}
+#typescript img {
+	opacity: 0;
+	height: 60px;
+	animation: signInEntrance 1.5s ease-in forwards 0.6s;
+}
+#psql img {
+	opacity: 0;
+	height: 60px;
+	animation: signInEntrance 1.5s ease-in forwards 0.8s;
+}
+#cloudinary img {
+	opacity: 0;
+	height: 50px;
+	animation: signInEntrance 1.5s ease-in forwards 1s;
+	
+}
+
+/* Keyframes & Animations */
+
+
+
+@keyframes signInEntrance {
+	from {
+		opacity: 0;
+		
+	}
+	to {
+		opacity: 1;
+	}
+
+}
+/* RECENT STYLINGS */

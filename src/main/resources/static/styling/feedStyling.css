@@ -1,0 +1,1379 @@
+/* THE MAIN FEED STYLING SECTION */
+.postContainer {
+    background-color: rgb(255, 255, 255);
+    padding-top: 10px;
+    padding-left: 16px;
+    border-radius: 20px;
+}
+.username{
+	font-family:'Charter';
+	font-size: 25px;
+	color: white;
+	
+	text-decoration: none;
+
+}
+
+
+#header {
+	background: linear-gradient(to right, rgb(255, 183, 248), rgb(147, 238, 225));
+	color: rgb(0, 0, 0);
+	
+	width: 70%;
+	height:60px;
+	text-align: center;
+  
+	border-radius: 15px;
+    letter-spacing: 20px;
+    font-family:'Noteworthy', serif;
+    font-size:35px;
+
+    margin-left: 5px;
+}
+
+
+.userHeader {
+	display: flex;
+	
+	margin-top: 10px;
+	margin-left: 5px;
+	
+	height: 250px;
+	width: 500px;
+	background: linear-gradient(to right, rgb(28, 34, 34), rgb(50, 54, 53));
+	background-size: 800px;
+	background-position: 5%;
+	
+	
+	padding-top: 30px;
+	padding-left: 20px;
+	
+	border-style: solid;
+	border-color: transparent;
+	border-radius: 20px;
+
+}
+.userBio {
+	color:rgb(121, 125, 125);
+	font-size: 20px;
+	font-family: 'Charter';
+
+}
+
+#userDashId {
+	margin-top: 10px;
+	margin-left: 5px;
+	width: 300px;
+	height:450px;
+	background-color: rgb(33, 33, 34);
+	
+	border-style: solid;
+	border-color:transparent;
+	border-radius: 5%;
+	
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	
+}
+
+
+
+
+.dashButton {
+/* Shape and separation of each items */	
+
+	background-color:rgb(70, 72, 75);
+	height:60px;
+	width: 250px;
+	margin: 17px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	
+	border-style: solid;
+	border-color: transparent;
+	border-radius: 25px;
+	
+	transition: all 0.1s ease-in-out;
+		
+	
+}
+.dashButton:hover{
+	cursor:pointer;
+	background-color: rgb(47, 48, 48);
+}
+.innerContents {
+/* INNER CONTENTS are created to implement gradient font color */	
+	
+	font-family: 'Verdana';
+	font-weight: 'lighter';
+	background: linear-gradient(to right, rgb(219, 92, 158),rgb(151, 228, 211));
+	background-size: 120%;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	
+	font-size: 18px;
+	
+
+	
+}
+.innerContents:hover {
+	cursor: pointer;
+}
+
+#homeLogo{
+	font-family: 'Webdings';
+	font-weight: lighter;
+	font-size: 40px;
+	margin-right: 70px;
+}
+#searchLogo{
+	font-family: 'Webdings';
+	font-weight: lighter;
+	font-size: 40px;
+	margin-right: 70px;
+}
+#settingsLogo{
+	font-family: 'Webdings';
+	font-size: 40px;
+	margin-right: 70px;
+}
+#logOutLogo{
+	font-family: 'Wingdings';
+	font-size: 40px;
+	margin-right: 70px;
+}
+.followLabel {
+	color:rgb(190, 197, 197);
+	font-size: 19px;
+	font-family: 'Charter';
+	
+}
+.followCount {
+	margin-right: 15px;
+	color: white;
+	font-size: 19px;
+	font-family: 'Charter';
+}
+
+#userInfosId{
+	display: block;
+	
+	margin-left: 10px;
+	
+	width: 300px;
+	height: 160px;
+	padding: 15px;
+	
+}
+
+.feedCell {
+	position: absolute;
+	display: flex;
+	justify-content: center;
+
+	
+    width: 50%;
+
+    border-style: solid;
+    border-image: linear-gradient(45deg, #36bbc0, #be85ba) 1;
+	border-radius: 20px;
+	border-color: red;
+	
+}
+.feedCell.blurred{
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+}
+
+.feedContainer {
+	display: flex;
+
+	align-items: center;
+    margin-top: 10px; /* pushes it below the fixed header */
+    background-color: transparent;
+    max-width: 600px;
+    width: 90%;
+  
+  
+}
+
+.directMessages {
+    font-family: 'Wingdings';
+    color: rgb(56, 75, 74);
+    font-size: 40px;
+    
+    position: fixed;
+    bottom: 30px;
+    right: 28%;
+}
+
+.profilePicture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    padding: 3px; /* border thickness */
+    background: linear-gradient(to right, rgb(229, 94, 70), rgb(245, 159, 0));
+    box-sizing: border-box;
+}
+
+.profilePicture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: black;
+}
+
+.postDisplayedPhoto {
+    position: relative;
+
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    padding: 3px; /* border thickness */
+    background: linear-gradient(to right, rgb(229, 94, 70), rgb(245, 159, 0));
+    left:1%;
+    top: 5%;
+	
+	
+   
+    box-sizing: border-box;
+}
+
+#username{
+    font-size: 15px;
+    color: white;
+    font-family:'Arial';
+    font-weight: lighter;
+}
+
+/* MAIN FEED STYLING */
+#usernameDisplay {
+    font-family:'Arial';
+    font-weight: lighter;
+    font-size: 16px;
+    color: white;
+
+}
+
+.userMenu {
+    cursor:pointer;
+    background-color: rgb(218, 218, 218);
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 40px;
+    width: 50px;
+    height: 50px;
+
+    position: fixed;
+    top: 20%;
+    right: 10%;
+
+    transition: background-color .5s ease;
+}
+.userMenuSelection{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+
+    text-align: center;
+    position:fixed;
+    top: 28%;
+    right:10%;
+    
+}
+.userMenuSelection span {
+    display: block;
+    cursor: pointer;
+    color: #333;
+}
+.userMenuSelection.active {
+    max-height: 900px;
+}
+
+
+.userMenu:hover {
+    background-color: rgb(109, 106, 106);
+}
+.userMenu.active {
+    background-color:#555454;
+}
+.userMenu.hide {
+    display: none;
+}
+
+
+#plusHorizontal {
+    position: relative;
+    border-style: solid;
+    border-width: 1px;
+    width: 15px;
+
+
+
+    left: 10px;
+}
+
+#plusVertical {
+    position:relative;
+    border-style:solid;
+    border-width: 1px;
+    width: 15px;
+
+    left: 10px;
+    bottom: 1px;
+    transform:rotate(90deg)
+}
+#statusPost {
+    font-family:'Webdings';
+    font-size: 42px;
+    text-align: center;
+    color:rgb(57, 57, 57);
+
+    transition: color .5s ease, font-size .2s ease;
+}
+#statusPost:hover {
+    color: rgb(121, 121, 121);
+    font-size: 50px;
+
+}
+#statusPost.active {
+    color: rgb(121, 121, 121);
+    font-size: 50px;
+
+}
+
+
+#mediaPost {
+    font-family:'Wingdings 2';
+    font-size: 45px;
+    color:rgb(57, 57, 57);
+    
+    transition: color .5s ease, font-size .2s ease;
+}
+#mediaPost:hover {
+    color: rgb(121, 121, 121);
+    font-size: 52px;
+}
+#searchButton {
+    font-family: 'Webdings';
+    font-size: 45px;
+    color:rgb(57,57,57);
+
+    transition: color .5s ease, font-size .2s ease;
+
+}
+#searchButton:hover{
+    color: rgb(121, 121, 121);
+    font-size: 52px;
+    
+}
+
+#cameraAccess {
+    font-family: 'Webdings';
+    font-size: 45px;
+    color:rgb(57, 57, 57);
+
+    transition: color .5s ease, font-size .2s ease;
+}
+#cameraAccess:hover{
+    color: rgb(121, 121, 121);
+    font-size: 52px;
+}
+/* CREATE NEW CONTENT MENU SECTION */
+#createNewContent {
+    font-family: 'Wingdings';
+    font-size: 55px;
+    color: rgb(57, 57, 57);
+}
+
+
+#contentMenuSelection {
+	margin-left: 5px;
+	margin-top: 20px;
+		
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 10px;
+	border-color: transparent;
+    
+    text-align: center;
+    width: 350px;
+	
+	height: 55px;
+    
+    font-size: 50px;
+    color: rgb(247, 251, 255);
+
+    display: flex;
+	
+	
+	
+}
+#createPostLabel {
+	padding-top: 10px;
+	
+	color: white;
+	font-family: 'Charter';
+	font-size: 20px;
+	
+	margin-right: 20px;
+	margin-left: 10px;
+}
+#createStatus {
+	border-color: transparent;
+	border-style: solid;
+	width: 70px;
+	height: 70px;
+	
+	font-size: 50px;
+	background: linear-gradient(to right, rgb(219, 92, 158),rgb(151, 228, 211));
+	background-size: 120px;
+	background-position: 20%;
+	
+	border-radius: 100%;
+	text-align: center;
+
+	margin-right: 50px;
+    font-family: 'Webdings';
+    transition: color .2s ease;
+}
+#createMedia {
+	border-color: transparent;
+	border-style: solid;
+	width: 70px;
+	height: 70px;
+		
+	font-size: 50px;
+
+	background: linear-gradient(to right, rgb(219, 92, 158),rgb(151, 228, 211));
+	background-size: 120px;
+	background-position: 20%;
+		
+	border-radius: 100%;
+	text-align: center;
+
+	margin-right: 50px;
+	font-family: 'Webdings';
+	transition: color .2s ease;
+}
+#createStatus:hover{
+    cursor: pointer;
+    color: rgb(158, 158, 158);
+}
+
+#createMedia:hover{
+    cursor: pointer;
+    color: rgb(158,158,158);
+}
+#createVoiceLog{
+    font-family: 'Webdings';
+    transition: color .2s ease;
+}
+#createVoiceLog:hover{
+    cursor: pointer;
+    color: rgb(158,158,158);
+}
+#createFromCam{
+    font-family: 'Webdings';
+    transition: color .2s ease;
+}
+#createFromCam:hover{
+    cursor:pointer;
+    color: rgb(158,158,158);
+}
+
+
+
+
+
+#logoutButton {
+    width:50px;
+    height:50px;
+
+    border-style:solid;
+    border-radius:100%;
+    border-color:rgb(109, 106, 106);
+    border-width:1px;
+
+    color:white;
+    background-color: rgb(93, 92, 94);
+
+    transition: background-color .3s ease, color .3s ease;
+    
+    
+}
+#logoutButton:hover{
+    background-color:rgb(197, 197, 197);
+    color:black;
+    cursor:pointer;
+}
+
+#closeMenuSelection {
+    position: absolute;
+    bottom: 93%;
+    left: 93%;
+    font-family:'Arial';
+    font-size:10px;
+    color: white;
+    background-color: gray;
+    border-radius: 100%;
+    padding: 10px;
+
+    transition: all .2s ease-in;
+
+}
+#closeMenuSelection:hover {
+    cursor: pointer;
+
+    background-color: #a5a3a3;
+    
+}
+
+#statusPostContainer{
+    display: none;
+    position:fixed;
+
+    bottom: 50%;
+    left: 50%;
+    transform: translate(-50%);
+}
+#postButton {
+    width:100px;
+    height: 30px;
+    font-family: Verdana;
+    font-weight: lighter;
+
+    background-image: linear-gradient(to right, rgb(75, 75, 75),rgb(23, 23, 23));
+    background-size: 200% 100%;
+    background-position: left center;
+    color: white;
+
+    border-style: solid;
+    border-radius: 90px;
+    border-width: 0px;
+
+    transition: background-position 0.3s ease;
+}
+#postButton:hover {
+    background-position: right;
+    cursor:pointer;
+}
+#cancelButton {
+    width:100px;
+    height: 30px;
+    font-family: Verdana;
+    font-weight: lighter;
+
+    background-image: linear-gradient(to right, rgb(75, 75, 75),rgb(23, 23, 23));
+    background-size: 200% 100%;
+    background-position: left center;
+    color: white;
+
+    border-style: solid;
+    border-radius: 90px;
+    border-width: 0px;
+
+    margin-left:5%;
+
+    transition: background-position 0.3s ease;
+}
+#cancelButton:hover{
+    background-position: right;
+    cursor:pointer;   
+}
+#bgColorPicker{
+    position: relative;
+    left: 40%;
+    height: 20px;
+    width: 100px;
+
+}
+
+.statusTextArea{
+    resize:none;
+    height: 220px;
+    width: 700px;
+    font-size: 30px;
+    border-radius: 20px;
+
+    text-align: center;
+}
+#statusPostContainer.active{
+    display:block;
+}
+.postContainer{
+	
+	
+    border-width:1px;
+    width: 120%;
+    margin: 0 auto;
+
+    color:rgb(42, 40, 40);
+    font-family:'Helvetica Neue';
+    font-size: small;
+
+   
+	
+	background-color: rgb(42, 41, 42);
+    
+}
+.userPostContainer {
+    padding: 12px;
+    border-radius: 8px;
+}
+.postImage {
+    max-width: 100%;
+    width: 50%;          /* or whatever size you want */
+    height: auto;          /* keeps aspect ratio */
+    border-radius: 8px;    /* optional, looks nicer */
+    object-fit: cover;     /* prevents distortion */
+}
+
+
+.usernamePost{
+    font-size:15px;
+    font-weight:bold;
+    font-family: 'Arial';
+    color: white;
+    top: 10%;
+
+    position: inherit;
+    
+}
+
+.statusText{
+    font-size: 18px;
+    font-weight:500;
+    font-family:'Arial';
+    color: white;
+
+    position:relative;
+
+}
+#postTimeStamp{
+	color: white;
+	position: relative;
+	left: 50%;
+	font-size: 12px;
+	font-weight: bold;
+}
+/*
+~~~~~~~~~~~~~~~~~~~~~~
+LIKE/COMMENTS STYLING|
+~~~~~~~~~~~~~~~~~~~~~~
+*/
+
+.likerWindow {
+	position:fixed;
+	left: -200px;
+	top: 20%;
+	
+	padding: 5%;
+	
+	display: block;
+	opacity: 0%;
+	background-color: rgba(47, 46, 47, 0.3);
+	
+	border-radius:10px;
+	
+	height: 1px;
+	width: 1px;
+	
+	z-index: 1001;
+	
+	visibility: hidden;
+	transition: all 0.3s ease-in;
+	
+	
+}
+
+
+.likerWindow.active{
+	left: -450px;
+	top: 20%;
+
+	height: 500px;
+	width: 50%;
+	
+	visibility: visible;
+	opacity: 1;
+	
+}
+#closeLikerWindow{
+	height: 30px;
+	width: 30px;
+	
+	border-radius: 20%;	
+	border-style: solid;
+	border-color: transparent;
+	background-color: rgb(212, 208, 208, 0.5);
+	
+	font-size: 13px;
+	font-family: 'Arial';
+	font-weight: lighter;
+	color: white;
+	
+	position: relative;
+	top: -30px;
+	left: 100%;
+	
+	transition: all 0.2s ease;
+}
+#closeLikerWindow:hover{
+	cursor: pointer;
+	background-color:#323131
+	
+	
+}
+#likerWindowHeader{
+	position: relative;
+	top: -8%;
+	margin-bottom: -5%;
+	
+	color:rgb(172, 170, 170);
+	font-family: 'Verdana';
+}
+
+.testElement {
+	padding: 3%;
+	background-color: rgba(54, 56, 55, 0.3);
+
+	border-radius: 10px;
+	border-style: solid;
+	border-color: transparent;	
+	
+	width: 80%;
+	
+	text-align: left;
+	
+	font-family: 'Verdana';
+	font-size: 25;
+	font-weight: bold;
+	
+	margin-bottom: 3%;
+	
+	
+}
+
+.commentSection{
+    margin-left:2%;
+    width: 100%;   
+    color: white;
+	display:block;
+	
+}
+
+.commentInput {
+    resize:none;
+    width:90%;
+}
+
+
+.likesNumber{
+	margin-left: -2%;
+	color:#a5a3a3;
+	transition: all 0.1s ease;
+	
+	font-size: 15px;
+	font-weight: bold;
+	
+}
+.likesNumber:hover {
+	cursor: pointer;
+	color: #e3e3e3;
+	
+}
+.likesNumber.active {
+	color:#e3e3e3;
+	
+}
+
+
+.likeButton {
+    font-family:'Wingdings 2'; 
+    font-size: 45px; 
+    color:rgb(100,100,100); 
+    position:inherit; 
+    left:70%; top:72%; 
+    cursor: pointer;
+    transition: color 0.3s ease;
+	
+	border-color:transparent;
+	
+	background-color: transparent;
+
+    margin-left:2%;
+}
+
+.likeButton:hover{
+    color: rgb(219, 92, 158);
+}
+
+.likeButton.active {
+	color: rgb(219, 92, 158);
+	
+	
+}
+.likers{
+	color: rgb(255, 255, 255);
+	font-family: 'Arial';
+	font-size: 13px;
+	
+}
+
+.commentInput{
+    height:35px;
+    border-radius:10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color:#a5a3a3;
+}
+
+.submitCommentButton{
+    display:block;
+    position: relative;
+    top:20px;
+    left: 80%;
+    color:rgb(255, 252, 242);
+    background-color: rgb(72, 73, 69);
+    font-style: italic;
+    font-size: 14px;
+    cursor: pointer;
+    transition:all 0.3s ease;
+	
+	border-style: solid;
+	border-color: transparent;
+	border-radius: 20px;
+	
+	transition: all 0.3s ease;
+}
+.commentCreated{
+	padding-top:2%;
+	padding-bottom: 2%;
+	
+}
+
+
+.commentsButton {
+    font-family:'Webdings'; 
+    font-size: 45px; 
+    color:rgb(91, 91, 91); 
+    margin-left:3%; 
+    position:inherit; 
+    left:100px;
+    top:72%; 
+    cursor: pointer;
+    transition: color 0.3s ease;
+	border-color: transparent;
+	
+	background-color: transparent;
+	
+}
+.commentsButton:hover {
+    color: rgb(219, 92, 158);
+}
+#commentPostContainer{
+    display:block;
+}
+.submitCommentButton:hover {
+	background-color: #a5a3a3;
+	
+}
+
+#commentPostContainer.active{
+    display:block;
+}
+
+
+
+#showCommentsButton {
+    font-family: 'Arial';
+    font-weight: bold; 
+    font-size:14px;
+    cursor:pointer;
+    background-color: transparent;
+
+}
+.commentsContainer{
+    margin-top:5px;
+    width: 90%;
+    display: none;
+}
+
+.commentsContainer.active{
+    display:block;
+}
+
+.commentsUser{
+    font-family: 'Arial';
+    font-weight: bold;
+    font-size:13px;
+}
+
+.commentPosted {
+    font-size: 12px;
+    font-style:italic;
+}
+.datePosted {
+    position: relative;
+    left: 30%;
+    font-size: 12px;
+
+}
+
+#searchBarContainer{
+    display:none;
+	position:fixed;
+	z-index: 900;
+}
+#searchBarContainer.active {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+
+#searchBarId{
+    width:280px;
+    height: 70px;
+
+    border-radius: 40px;
+    border-style: solid;
+    border-color:#a5a3a3;
+    border-width: .01px;
+    
+    text-align: center;
+    font-size: 18px;
+    
+}
+.usernameSearch {
+    display: block;          /* ensure it’s not hidden */
+    max-height: 300px;       /* so results can appear */
+    overflow-y: auto;        /* scroll if too many results */
+    background-color: white; /* visible */
+    border: 1px solid #ccc;  /* temporary for debugging */
+}
+
+/* DRAFT TABLE Styling */
+.draftContainerPositioning {
+    display:flex;
+    justify-content: center;
+
+}
+
+#draftContainerId{
+	
+	position:fixed;
+	top: 20%;
+	left: 20%;
+	
+    height:50%;
+    width:50%;
+    text-align: center;
+
+    border-style:solid;
+    border-width: 1px;
+    border-color:rgb(29, 29, 29);
+
+    background-color: rgb(54, 54, 54);
+	
+	align-content: flex-start; 
+	
+	display:none;
+
+	
+
+}
+#draftContainerId.active {
+	
+    display:flex;
+	flex-wrap: wrap;
+	gap: 5px;
+  
+}
+#draftContainerId.hide {
+	display: none;
+}
+
+
+
+#draftPostId{
+    border-style:solid;
+    border-color:rgb(62, 62, 62);
+    border-width: .5px;
+    height: 170px;
+    width: 120px;
+	
+	background-color: transparent;
+
+    transition: all .5s ease;
+	
+	font-family: 'Verdana';
+	font-size: 100%;
+	font-weight: bolder;
+	
+	color: white;
+	
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+}
+.draftPost img {
+	width: 100%;
+	height: 100%;
+	object-fit:cover;  
+}
+
+#draftPostId:hover{
+    background-color: rgb(167, 167, 167);
+    cursor: pointer;
+
+}
+#rightSide {
+	width: 70vh;
+}
+#fullFeed {
+	display: flex;
+	height: 100vh;
+}
+#moreSection {
+	position: fixed;
+	top: 20%;
+	left: 75%;
+	
+	background-color: red;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+	
+}
+
+#moreSection.hide {
+	display:none;
+}
+
+#moreOptsButtonId{
+    height: 50px;
+    width: 50px;
+    border-radius: 100%;
+    border-style: none;
+    margin-top: 5%;
+    margin-left: 1%;
+
+    background-color: #262325;
+
+    padding-bottom: 20px;
+    font-family: 'Arial-Black';
+    font-size: 20px;
+    color: rgb(108, 108, 108);
+
+    transition: .5s ease;
+	display: none;
+    
+
+}
+
+#moreOptsButtonId:hover {
+    background-color: #e3e3e3;
+    cursor: pointer;
+}
+#moreOptsButtonId.active {
+    display: block;
+}
+
+#addContentId {
+    height: 50px;
+    width: 50px;
+    border-radius: 100%;
+    border-style: none;
+    margin-top: 5%;
+    margin-left: 1%;
+
+    background-color: #262325;
+
+    font-family: 'Arial-Black';
+    font-size: 20px;
+    color: rgb(108, 108, 108);
+
+    transition: .5s ease;
+    display: none;
+
+    animation: addContentButtonEntrance .5s ease-in forwards;
+  
+}
+
+#addContentId:hover {
+    cursor:pointer;
+    background-color: #e3e3e3;
+}
+#addContentId.display {
+    display: block;
+}
+
+#addContentId.active {
+    display:block;
+    background-color: red;
+}
+
+
+#showFinalizeContentId {
+	
+	
+    height: 50px;
+    width: 50px;
+    border-radius: 100%;
+    border-style: none;
+    margin-top: 5%;
+    margin-left: 1%;
+
+    background-color: #262325;
+
+    font-family: 'Arial-Black';
+    font-size: 20px;
+    color: rgb(108, 108, 108);
+
+    transition: .5s ease;
+    display:none;
+    
+    animation-delay: 1s;
+    animation: showFinalizeContentEntrance 0.5s ease-in forwards;
+    
+
+}
+#showFinalizeContentId:hover{
+    cursor: pointer;
+    background-color:#e3e3e3 ;
+}
+#showFinalizeContentId.display {
+    display: block;
+}
+
+#showFinalizeContentId.active {
+    display: block;
+    background-color: red;
+}
+
+
+#finalizeContentId{
+	position: fixed;
+	top: 20%;
+	left: 75%;
+	
+    justify-content: center;
+    
+    display:flex;
+    flex-flow:wrap;
+
+    background: linear-gradient(
+        270deg,
+        rgb(255, 143, 231),
+        rgb(151, 228, 211)
+    );
+
+    background-size: 500% 500%;
+
+    border-radius: 20px;
+
+    width: 360px;
+    height: 200px;
+
+    font-size: 15px;
+    color:rgb(203, 203, 203);
+
+    animation: finalizeContentAnimation 20s ease-in-out infinite;
+    display: none;
+
+    
+    
+}
+#finalizeContentId.active {
+    display: flex;
+    
+}
+
+#dateInputId{
+
+    height: 40px;
+    width: 50px;
+    text-align: center;
+    font-family: 'Verdana';
+
+    margin-top: 10px;
+    font-family: 'Verdana';
+    font-size: 15px;
+    width:100px;
+
+    border-radius:10px;
+    border-style:solid;
+    border-color:transparent;
+    background-color:rgb(255, 255, 255);
+    color: white;
+
+}
+#titleInputId{
+
+
+    height: 60px;
+    width: 300px;
+    text-align: center;
+    font-family: 'Verdana';
+
+    margin: 5px;
+    border-radius:10px;
+    border-color: transparent;
+    resize:none;
+}
+
+#postContentId{
+
+   
+    height: 30px;
+    width: 170px;
+
+    border-radius:20px;
+    border-style: solid;
+    border-color:transparent;
+    font-family: 'Verdana';
+    font-size: 12px;
+
+    color:white;
+
+    transition: 0.5s ease;
+}
+
+#cancelButtonId{
+    height: 30px;
+    width: 100px;
+
+    margin-left: 5%;
+    border-radius:20px;
+    border-style: solid;
+    border-color:transparent;
+    font-family: 'Verdana';
+    font-size: 12px;
+
+    color:white;
+
+    transition: 0.2s ease;
+    
+}
+
+#postContentId:hover{
+    background-color: #333;
+    cursor: pointer;
+}
+#cancelButtonId:hover {
+    background-color:#333;
+    cursor: pointer;
+}
+
+
+.draftPost {
+  transition: border 0.15s ease;
+}
+
+.draftPost.dragging {
+  opacity: 0.5;
+}
+
+.draftPost.drag-over {
+  border-top: 3px solid #4f46e5;
+}
+
+/* KEYFRAMES */
+
+@keyframes finalizeContentAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes addContentButtonEntrance {
+    0% {
+        background-color: transparent;
+        color: transparent;
+    }
+    50% {
+         background-color: #262325;
+         color: rgb(108, 108, 108);
+        
+    }
+}
+
+
+@keyframes showFinalizeContentEntrance {
+    0% {
+        background-color: transparent;
+        color: transparent;
+    }
+    80% {
+         background-color: #262325;
+         color: rgb(108, 108, 108);
+        
+    }
+    
+}
+
+
+.carousel {
+  
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+	
+	border-style: solid;
+	border-color: transparent;
+	border-radius: 24px;
+	background-color: rgb(119, 115, 53);
+	
+			
+	height: 400px;
+	width: 95%;
+
+    
+}
+.item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	
+	
+    text-align: center;
+    
+    scroll-snap-align: start;
+    flex-shrink: 0;
+
+    height: 100%;
+    width: 100%;
+
+    font-size: 20px;
+    color: white;
+    font-family: 'Verdana';
+    font-weight: bold;
+	
+}
+
+.item img {
+	width: 100%;
+	height: 100%;
+	object-fit:contain;
+}
+
+
+.carousel::-webkit-scrollbar {
+    display: none;
+  }
+

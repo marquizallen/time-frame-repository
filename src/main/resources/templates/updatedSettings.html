@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<link th:href="style.css">
+	</head>
+	<body>
+		
+		<form method="POST" th:object="${userAccount}" th:action="@{/changeUsername}" >
+			<p th:text="*{username}"> Username </p>
+			<input type="text" th:field="*{username}">
+			<input type="hidden" th:field="*{id}">
+			<button>Submit</button>
+		</form>
+		
+		<form method="POST" th:object="${userAccount}" th:action="@{/changeBio}">
+			<p>Bio</p>
+			<input type="text" th:field="*{profileBio}">
+			<input type="hidden" th:field="*{id}">
+			<button>Submit</button>
+		</form>
+
+		<form method="POST" th:object="${userAccount}" th:action="@{/changePassword}">
+			<p> New Password </p>
+			<input type="password" th:field="*{password}">
+			<input type="hidden" th:field="*{id}">
+			<button> Update Password </button>
+		</form>
+
+
+	</body>	
+</html>

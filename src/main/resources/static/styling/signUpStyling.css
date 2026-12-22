@@ -1,0 +1,151 @@
+.rectangleHeader2{
+    position: absolute;
+    top: 30px;
+    left: 50px;
+    width: 600px;
+    height: 900px;
+	background-image:url('IMAGES/SanPedro2.JPG');
+	background-size:cover;
+	background-position: center 40%;
+
+	
+    border-radius: 30px;
+    padding-left: 20px;
+}
+#logoSign{
+    color:rgb(255, 255, 255);
+    font-family: 'Noteworthy';
+    letter-spacing: 10px;
+}
+
+#welcomeSign{
+    position: absolute;
+    top: 150px;
+    left: 20px;
+
+    text-align: center;
+    font-size: 150px;
+    font-family: 'Savoye LET';
+    color: rgb(255, 255, 255);
+
+    animation: welcomeSignAnimate 8s ease-in-out infinite;
+    
+}
+
+#signInLink{
+	text-decoration: none;
+	
+    position: absolute;
+    top: 650px;
+    left: 15%;
+
+    font-size: 25px;
+    font-family: 'Chalkboard';
+    font-weight: lighter;
+    color: rgb(255, 255, 255);  
+	
+	transition: all 0.3s ease;
+}
+#signInLink:hover{
+	cursor: pointer;
+	color: darkgrey;
+}
+
+
+.signUpForm {
+    position:fixed;
+    top: 110px;
+    left: 70%;
+    transform:translateX(-50%);
+    width: 50%;
+    height: 80%;
+
+    background: linear-gradient(to top, rgb(12, 12, 12),rgb(30, 30, 30));
+    z-index: -3;
+    text-align: left;
+    border-radius: 30px;
+  
+    padding-left: 20px;
+
+    font-size: 20px;
+    font-family: 'Avenir';
+}
+#logoHeader {
+    text-align: center;
+    font-family: 'Noteworthy';
+    font-size :50px;
+    letter-spacing: 30px;
+
+    color:rgb(255, 255, 255);
+}
+
+#signUpHeader {
+    font-size:40px;
+    color:rgb(159, 255, 250);
+    font-family:'American Typewriter', serif;
+    font-weight: 400;
+
+}
+#signUpInput{
+    margin:11px 20px;
+    height:40px;
+    width: 400px;
+    text-align: center;
+    
+    border-style:solid;
+    border-radius: 20px;
+    color:rgba(2, 38, 32, 0.811);
+    border-width: 1px;
+
+    font-size: 15px;
+}
+#signUpLabel {
+    color:rgb(255, 255, 255);
+
+}
+#emailHeader{
+    font-family: 'American Typewriter', serif;
+    font-weight: 400;
+    font-size: 30px;
+    color:rgba(255, 114, 194, 0.829);
+}
+#emailInput {
+    margin:11px 20px;
+    height:40px;
+    width: 400px;
+    text-align: center;
+
+    border-style:solid;
+    border-radius:20px;
+    color:rgba(2, 38, 32, 0.811);
+    border-width: 1px;
+}
+#buttonFinish {
+    margin-top: 10px;
+    margin-bottom:10px;
+    height: 50px;
+    width: 140px;
+
+    font-size:15px;
+
+    border-style:solid;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: black;
+    background-color:rgba(73, 73, 73, 0.811);
+    color:white;
+
+    transition: background-color .5s ease, color .3s ease;
+
+}
+#buttonFinish:hover {
+    background-color: rgba(241, 166, 204, 0.829);
+    color:black;
+    cursor:pointer;
+}
+
+@keyframes welcomeSignAnimate {
+    0% {left: 20px;}
+    50% {left: 50px;}
+    100% {left: 20px;}
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta name="_csrf" th:content="${_csrf.token}">	
+		<meta name="_csrf_header" th:content="${_csrf.headerName}">
+		<link rel="stylesheet" href="styling/settingsStyling.css">
+	</head>
+	<body class="settingsPageBG">	
+		<div class="fullSettingsContainer">	
+			<h1 id="settingsHeader">Settings</h1>
+			
+			
+			
+			
+		
+		<div class="userSettingsContainer">
+			<div id="blackout"></div>
+			<div class="profilePictureSettings">
+				<img id="profilePicture">
+			
+			</div>
+			
+			<div id="updateProfilePhoto">
+			<form th:action="@{/deleteProfilePic}" method="post">
+			    <button id="deletePicId" class="updatePhoto" type="submit">Delete Profile Picture</button>
+			</form>
+			
+			<button id="changeProfilePicId" class="updatePhoto">Change Profile Picture</button>
+			<input type="file" id="fileInput" accept="image/*" style="display:none">
+			
+			<br>
+			</div>
+			
+				
+			<div id="bioChange" class="toggleDivs">
+			<label th:text="*{profileBio}" class="bioLabel">"I put my values on the line to make a very important choice in my life."</label>
+			<button id="changeBioToggle" class="toggleButton">Update Bio</button><br>
+			</div> <br>
+
+						
+			<form 
+			class="form" 
+			method="POST" 
+			th:action="@{/changeBio}" 
+			th:object="${profile}" 
+			hidden 
+			id="changeBioContainer">
+			<input id="changeBioTextArea" type="text" th:field="*{profileBio}">
+			<input type="hidden" th:field="*{userId}">
+			<button id="updateBioBtn"></button>
+		    </form>
+
+					
+			<div id="usernameChange" class="toggleDivs">
+			<label id="usernameLabel">Username: </label>
+			<label id="settingsLabels" th:text="*{username}"> @somebodyUsername</label> <br> <br>
+			<button id="changeUsernameToggle" class="toggleButton">Update Username</button>
+			</div>
+			
+
+			<form class="form" 
+			method="POST" 
+			th:object="${updateCredentialsDto}" 
+			th:action="@{/changeUsername}" 
+			id="changeUsernameContainer">
+				<label id="formLabel">Enter new username: </label>
+				<input type="text" th:field="*{newUsername}" id="newInput" class="usernameInput"> <br>
+				<label id="formLabel">Confirm username: </label>  
+				<input type="text" th:field="*{confirmUsername}" id="newInput" class="usernameInput"> <br>
+				<input type="hidden" th:field="*{id}">  
+				<button id="submitUserButton" class="submitUsername">Save Changes</button>
+
+				<p th:if="${isNull}" 
+				style="
+				color: white;
+				font-size: 12px;
+				margin-top: 1%;
+				margin-bottom: -4%"
+				id="usernameIsNull"
+				class="thError">Please enter a valid username 
+				</p>
+				
+				<p th:if="${mismatch}" 
+				style="
+				color: white;
+				font-size: 12px;
+				margin-top: 1%;
+				margin-bottom: -4%"
+				id="usernameMismatch"
+				class="thError">Usernames doesn't match. Please try again. 
+				</p>
+				
+				<p th:if="${alreadyExists}"
+				style="
+				color: white;
+				font-size: 12px;
+				margin-top: 1%;
+				margin-bottom: -4%"
+				id="usernameAlreadyExists"
+				class="thError">
+				Username already exists. Please try a different username.</p>
+			</form>
+			
+			<div id="emailChange" class="toggleDivs">
+			<label id="emailLabel">Email: </label> 
+			<label id="settingsLabels" th:text=*{email}>somebodyEmail@yahoo.com </label> <br>
+			<button id="changeEmailToggle" class="toggleButton">Update Email</button><br> <br>
+			</div>
+			
+			<form class="form" method="POST" th:object="${updateCredentialsDto}" 
+			th:action="@{/changeEmail}"
+			th:attr="hidden=${!showChangeEmailForm}" 
+			id="changeEmailContainer">
+				<label id="formLabel">Enter new email: </label>
+				<input type="text" th:field="*{newEmail}" id="newInput" class="emailInput"><br><br>
+				<label id="formLabel">Confirm email: </label>
+				<input type="text" th:field="*{confirmEmail}" id="newInput" class="emailInput">
+				
+				<p th:if="${emailIsNull}"
+								
+				style="							 
+				color: white;								 
+				font-size: 12px;							 
+				margin-top: 1%;								 
+				margin-bottom: 4%;"							 
+				id="emailIsNull"								 
+				class="thError">Please enter a valid email address.</p>
+				
+				<p th:if="${#fields.hasErrors('confirmEmail')}"
+				     th:errors="*{confirmEmail}"
+				     style="
+					 color:rgb(243, 255, 250);
+					 font-size: 12px;
+					 margin-top: 1%;
+					 margin-bottom: -4%;"
+					 id="emailMismatch"
+					 class="thError">
+				 </p>
+				 
+				 <p th:if="${emailExists}"
+				 style="
+				 color: white;
+				 font-size: 12px;
+				 margin-top: 1%;
+				 margin-bottom: -4%;"
+				 id="emailExists"
+				 class="thError"> Email is already in use. Please try a different email</p>
+				
+				<input type="hidden" th:field="*{id}">	 <br>		
+				
+				<button id="submitUserButton" class="submitEmail">Save Changes</button>
+			</form> 
+		
+		<button class="changePasswordToggle" id="changePasswordToggleId"> Update Password </button>
+		
+		<form class="form" 
+		method="POST" 
+		th:object="${userAccount}" 
+		th:action="@{/enterPassword}" 
+		id="enterCurrentPassword"  
+		th:attr="hidden=${!showPasswordForm}">
+			<label id="formLabel">Current password: </label>
+			<input id="currentPasswordInputId" type="password" name="passwordInput">
+			
+			
+			<input type="hidden" th:field="*{id}">
+			<button id="submitCurrentBtn"></button>
+			
+			<p th:if="${passwordOK != null and passwordOK == false}"
+			   style="			
+			   color:rgb(243, 255, 250);				 
+			   font-size: 12px;
+			    margin-top: 1%;				 
+				margin-bottom: -4%;" 
+				id="incorrectPassword"
+				class="thError">
+			    Incorrect password. Try again.
+			</p>
+			
+		</form>
+		
+		<form class="form" 
+		th:if="${passwordOK}" 
+		method="POST" 
+		th:object="${userAccount}" 
+		th:action="@{/changePassword}" 
+		id="changePasswordContainer">
+			<label id="formLabel">Enter new password:</label>
+			<input id="newInput" type="password" th:field="*{password}">
+			<br>
+			<br>
+			<label id="formLabel">Confirm password:</label>
+			<input id="newInput" type="password" name="confirmNewPassword">
+			
+			<input type="hidden" th:field="*{id}">
+			<button id="submitPassBtn"></button>
+			
+			<p th:if="${passwordMismatch}" style="color:red" id="passwordMismatch">
+			    Passwords do not match. Please try again.
+			</p>
+			
+		</form>
+	
+	
+		</div>
+	<div id="userDashId" class="userDash">
+				
+				<div id="homeDivId" class="dashButton">
+					<span id="homeLogo" class="innerContents"></span>
+					<label class="innerContents">Home</label>
+				</div>
+			
+				
+				<div id="settingsDivId" class="dashButton" href="/settingsPage">
+					<span id="settingsLogo" class="innerContents"></span>
+					<label class="innerContents">Settings</label>
+				</div>	
+				
+				
+				<form id="logoutForm" th:action="@{/logout}" method="post">
+				<div id="logOutDiv" class="dashButton">
+					<span id="logOutLogo" class="innerContents"></span>
+					<label class="innerContents">Log Out</label>
+				</div>
+				</form>
+			</div>
+			
+		</div>
+		
+		<!-- SEARCH USER CONTAINER --> 
+					
+					
+		<div id="searchBarContainer">					
+			<label id="searchHeader">Search</label>						
+			<label id="searchHeaderLogo"></label> <br> <br>						
+			<div id="searchResultsView">					        
+				<input id="searchBarId" type="text" placeholder="Search..."><br>					        
+				<div id="usernameResults" class="usernameSearch"></div>					    
+			</div>			
+		</div>		
+
+		<script src="script/settingsPage_script.js"></script>
+		<script src="display/settingsPage.js"></script>
+		<script src="display/userSearch.js" defer></script>
+	
+	</body>	
+</html>

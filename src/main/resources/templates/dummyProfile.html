@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/main/resources/static/styling/style.css">
+        <title>Profile page</title>
+    </head>
+        <body style="background-color: rgb(32, 32, 32);">
+            <div class="profileHeader"></div>
+            <div class="profilePicture2"></div>
+            <h5 id="usernameProfile" th:text = "${username}">andreWard</h5>
+            <h5 id="userBio" th:text="*{profileBio}">This is my bio</h5> 
+
+			<a id="editProfile" href="/settingsPage"> Edit Profile </a> <br>
+            
+            <div class="followLabelContainer">
+			<a id="followLabel"> Following: </a>
+			<a id="followCountLabel" th:text="${following}">*number of following</a>
+			<a id="followLabel"> Followers: </a>
+			<a id="followCountLabel" th:text="${followers}">*number of followers</a>
+			</div>
+        
+			
+			
+           <div class="contentsContainer" id="postsContainer">
+			<div class="contentsTest">
+            <div class="carousel">
+                <div class="item">Candy Paint</div>
+                <div class="item">Sonopoly </div>
+            </div>
+            
+           
+            
+			
+		   </div>
+      
+         <!---   <script src ="script/profilePage_script.js" defer></script> -->
+			<script src ="display/userProfile.js" defer></script>
+        </body>
+        
+</html>

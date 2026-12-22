@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="_csrf" th:content="${_csrf.token}">
+	<meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Main Feed</title>
+    <link rel="stylesheet" href="/main/resources/static/styling/mainFeedStyling.css">
+</head>
+<body id="mainFeedContainer" style="background-color: rgb(20, 20, 20);">
+
+    <!-- User Header -->
+    <div class="userHeader">
+        <div class="profilePicture" id="profilePicture"></div>
+        <br>
+        <h3 id="usernameDisplay">Username</h3>
+    </div>
+
+    <!-- Feed Section -->
+    <div class="feedCell">
+        <div class="directMessages">  </div>
+        <div class="feedContainer" id="feedContainer">
+            <div class="postContainer">
+            <div class="postDisplayedPhoto"></div>
+            <span style="margin-left: 12%;" class="usernamePost">${post.username}</span><br><br><br><br>
+            <span style="color:white; position:relative; left: 50%;">02/24/2000</span> <br> <br>
+            <span style="color:white; position:relative; left: 50%; text-align: center;"> 12:20 AM </span> <br> <br> <br> <br>
+            <span style="margin-left: 2%; position: relative; left: 40%;" class="statusText">${post.statusText}</span><br><br>
+            </div>
+
+            <div class="commentSection" id="commentSection-${post.idNumber}">
+                <br>
+                <span class="showCommentsButton" id="showCommentsButton" aria-selected="true">Show comments</span>
+			      <div class="commentsContainer" id="commentsContainer-${post.idNumber}">
+                    <a class="commentsUser"> @Username </a>
+                    <br>
+                    <label class="commentPosted">How you know a dominican pappiii?</label>
+                    <label style="position:relative; left: 45%;">02/24/2000</label>
+                    <br> 
+                    <hr>
+                    <a class="commentsUser"> @Username </a>
+                    <br>
+                    <label class="commentPosted">How you know a dominican pappiii?</label>
+                </div>
+                <br>
+				 <textarea id="commentInput" class="commentInput" placeholder="Write a comment..." data-content-id="${post.idNumber}"></textarea>
+                <button id="submitCommentButton" class="submitCommentButton" data-content-id="${post.idNumber}" aria-hidden="true">Submit</button>
+            </div>
+			<a id="likeButton" class="likeButton">l</a>
+			<a id="commentButton" class="commentButton">]</a>
+            <br> <br>
+
+
+            <hr id="separator">
+
+            <div class="postContainer">
+                <label style="color:rgb(106,106,106); position:absolute; left: 80%;">Just Now</label> <br> <br>
+                <div class="postDisplayedPhoto"></div>
+                <span style="margin-left: 12%;" class="usernamePost">${post.username}</span><br><br><br>
+                <label style="margin-right: 1%; color: rgb(106, 106, 106);">Date occured:</label>
+                <span style="color:white;">02/24/2000</span> <br> <br>
+                <span style="color:white;">The Birth of the Greatest</span> <br> <br> <br> <br>
+                <div class="carousel">
+                <div class="item">On this date, the greatest boxer of all time, Floyd Mayweather was born.</div>
+                <div class="item">He is the only boxer with a perfect record of 50 wins and 0 losses.</div>
+                <div class="item">He also is a 5 Division world champion.</div>
+
+               
+            </div>
+                
+            <hr id="separator">
+            
+		</div>
+	</div>
+
+    </div>
+</div>
+
+    
+
+    <!-- Status Post Form -->
+    <form id="statusForm">
+        <div id="statusPostContainer">
+            <input type="text" class="statusTextArea" id="statusInput" placeholder="What's on your mind?"></input><br>
+            <button type="submit" id="postButton">Post</button>
+            <button type="button" id="cancelButton">Cancel</button>
+            <input type="color" id="bgColorPicker" value="red">
+        </div>
+    </form>
+
+    <!-- User Menu -->
+    <button class="userMenu" id="toggleBtn" aria-expanded="false"> 
+        <div id="plusHorizontal"></div>
+        <div id="plusVertical"></div>
+    </button>
+
+    <div class="userMenuSelection" id="menuSelection">
+        <span id="createNewContent"></span> <br>
+        <span id="searchButton">  </span> <br>
+        <form method="POST" action="/logout">
+            <input id="logoutButton" type="submit" value="Logout">
+        </form>
+    </div>
+
+    <!-- Content Type Section -->
+     <div class="contentMenuSelection" id="contentMenuSelection">
+        <span id="createStatus"></span>
+        <span id="createMedia"></span>
+        <span id="createVoiceLog"></span>
+        <span id="createFromCam"></span>
+
+        <input type="file" id="fileInput" accept="image/*" style="display:none" />
+     </div>
+
+    <!-- Search Section -->
+    <div id="searchBarContainer">
+        <input id="searchBarId" type="text" placeholder="Search..."><br>
+        <div id="usernameResults" class="usernameSearch"></div>
+    </div>
+
+    <!-- TypeScript Script -->
+
+	<script src="/main/resources/static/script/mainFeed_script.js" defer></script>
+    <script src="/main/resources/static/display/mainFeed.js" defer></script>
+    
+
+
+</body>
+</html>

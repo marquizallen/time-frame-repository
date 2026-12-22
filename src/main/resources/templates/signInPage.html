@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<link rel="stylesheet" href="/styling/signInStyling.css">
+		<title>Sign In Page</title>
+		 
+	</head>
+	<body class="signInPage" >
+		<div class="mainContainer">					
+			<div id="logoLabels">					
+				<h1 id="header">Time Frame</h1>									
+				<h2 id="welcome"> Full Stack Social Media Project </h2>
+				<div id="frameworks">
+					<h2>Powered by</h2>
+					<div id="stack_logos">
+						
+						<div id="java">
+							<img src="styling/IMAGES/stack_logos/java_logo.png">
+						</div>
+						
+						<div id="spring">
+							<img src="styling/IMAGES/stack_logos/spring_logo.png">
+						</div>
+						
+						<div id="typescript">
+							<img src="styling/IMAGES/stack_logos/ts_logo.jpg">
+						</div>
+						
+						<div id="psql">
+							<img src="styling/IMAGES/stack_logos/psql_logo.png">
+						</div>
+						
+						<div id="cloudinary">
+							<img src="styling/IMAGES/stack_logos/cloudinary_logo.WEBP">
+						</div>
+	
+					</div>
+				</div>				
+			</div>				
+
+			<hr>	
+											
+			<div class="signInContainer">				
+				<form th:action="@{/login}" method="POST" id="loginForm">																	
+					<p id="labels">Username</p> <br>									
+					<input id="signInInput" type="text" name="username">														
+					<p id="labels">Password</p>	<br>														
+					<input id ="signInInput" type="password" name="password"> 											
+					<button id ='signInButton' type="submit"> Sign In </button>  														
+					<a id="signUpLink" type="submit" th:href="@{/signUpPage}">Don't have an account? Sign up here!</a> <br><br>					
+				</form>				
+			</div>						
+		</div>
+	</body>
+	
+</html>

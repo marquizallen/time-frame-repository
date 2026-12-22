@@ -1,0 +1,854 @@
+:root {
+	--primary-gradient: linear-gradient(to right, rgb(103, 255, 233), rgb(255, 174, 224));
+	--radial-gradient: radial-gradient(45px, rgb(103, 255, 233), rgb(255, 174, 224));
+	--monochrome-gradient: linear-gradient(to right, rgb(54, 54, 54),rgb(5, 5, 5));
+	--black-gradient: linear-gradient(to right, black, rgb(22, 22, 22));
+	--primary-color1:  rgb(103, 255, 233);
+	--primary-color2:  rgb(255, 174, 224);
+	--grey: rgb(61, 61, 61);
+}
+
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.settingsPageBG {
+    margin: 0;
+    padding: 0;
+    background: #090909;
+    color: #f5f5f5;
+    font-family: 'Verdana', sans-serif;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.fullSettingsContainer {
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px;
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(219, 92, 158, 0.07),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(151, 228, 211, 0.06),
+            transparent 35%
+        ),
+        #090909;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+#settingsHeader {
+    position: absolute;
+    top: 20px;
+    right: 5%;
+
+    font-family: 'Verdana', sans-serif;
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        110deg,
+        rgb(219, 92, 158),
+        rgb(151, 228, 211)
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   MAIN SETTINGS CARD
+========================================= */
+
+.userSettingsContainer {
+    position: relative;
+    isolation: isolate;
+
+    width: min(700px, 65%);
+    min-height: 750px;
+    height: auto;
+
+    padding: 45px 35px;
+
+    background: linear-gradient(
+        145deg,
+        #1b1b1d,
+        #141415
+    );
+
+    border: 1px solid transparent;
+    border-radius: 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 17px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35),
+        inset 0 1px rgba(255,255,255,0.025);
+}
+
+/* Neon gradient border */
+.userSettingsContainer::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        rgb(103, 255, 233),
+        rgb(255, 174, 224),
+        rgb(103, 255, 233)
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Neon outer glow */
+.userSettingsContainer {
+    box-shadow:
+        0 0 8px rgba(103, 255, 233, 0.20),
+        0 0 18px rgba(255, 174, 224, 0.15),
+        0 20px 60px rgba(0,0,0,0.35),
+        inset 0 1px rgba(255,255,255,0.025);
+}
+
+/* =========================================
+   PROFILE PICTURE
+========================================= */
+
+.profilePictureSettings {
+    width: 155px;
+    height: 155px;
+    padding: 4px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        rgb(219, 92, 158),
+        rgb(151, 228, 211)
+    );
+
+    box-shadow: 0 0 30px rgba(219,92,158,0.13);
+
+    transition: transform 0.3s ease;
+}
+
+.profilePictureSettings:hover {
+    transform: scale(1.04);
+}
+
+.profilePictureSettings img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 3px solid #1b1b1d;
+}
+
+#profilePicture:hover {
+    cursor: pointer;
+}
+
+#updateProfilePhoto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin: 5px 0 15px;
+}
+
+.updatePhoto {
+    display: none;
+
+    height: 38px;
+    padding: 0 18px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+
+    background: #303034;
+    color: #eee;
+
+    font-size: 12px;
+
+    transition: all 0.2s ease;
+}
+
+
+.updatePhoto:hover {
+    background: #45454a;
+    transform: translateY(-2px);
+}
+
+#changeProfilePicId.active,
+#deletePicId.active {
+    display: block;
+}
+
+/* =========================================
+   PROFILE BIO
+========================================= */
+
+.bioLabel {
+    color: #a7a3aa;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.toggleDivs {
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* =========================================
+   EDIT BUTTONS
+========================================= */
+
+.toggleButton {
+    width: 200px;
+    height: 34px;
+
+    border: 1px solid transparent;
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.05);
+    color: #e6b4d2;
+
+    font-size: 12px;
+    opacity: 0.7;
+
+    transition: all 0.2s ease;
+}
+
+.toggleButton:hover,
+.toggleButton.active {
+    opacity: 1;
+    background: rgba(219,92,158,0.15);
+    border-color: rgba(219,92,158,0.3);
+    transform: scale(1.08);
+}
+
+.toggleButton.restricted {
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+/* =========================================
+   USER INFORMATION
+========================================= */
+
+#usernameLabel,
+#emailLabel {
+    color: #929099;
+    font-size: 14px;
+}
+
+#settingsLabels {
+    color: #f5eaf2;
+    font-family: 'Charter', serif;
+    font-size: 17px;
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+.form {
+    font-family: 'Verdana', sans-serif;
+}
+
+#changeUsernameContainer,
+#changeEmailContainer,
+#changePasswordContainer {
+    padding: 22px;
+
+    background: #29292d;
+
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+#changeUsernameContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 0;
+    height: 0;
+    padding: 0;
+
+    opacity: 0;
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+#changeUsernameContainer.active {
+    width: 350px;
+    height: 200px;
+    padding: 22px;
+    opacity: 1;
+}
+
+#changeEmailContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 0;
+    height: 0;
+    padding: 0;
+
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    transition: all 0.3s ease;
+}
+
+#changeEmailContainer.active {
+    width: 350px;
+    height: 220px;
+    padding: 22px;
+
+    opacity: 1;
+    pointer-events: all;
+}
+
+#formLabel {
+    margin-bottom: 7px;
+
+    color: #d4d0d5;
+    font-size: 12px;
+}
+
+#newInput,
+#currentPasswordInputId,
+#changeBioTextArea {
+    width: 100%;
+    height: 40px;
+
+    padding: 0 12px;
+
+    background: #3a3a40;
+
+    color: white;
+    font-size: 13px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 9px;
+
+    outline: none;
+
+    transition: border 0.2s ease;
+}
+
+#newInput:focus,
+#currentPasswordInputId:focus,
+#changeBioTextArea:focus {
+    border-color: rgb(219, 92, 158);
+}
+
+#changeBioTextArea {
+    width: 350px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* =========================================
+   SAVE BUTTONS
+========================================= */
+
+.submitUsername,
+.submitEmail {
+    height: 38px;
+    width: 120px;
+
+    background: linear-gradient(
+        110deg,
+        #db5c9e,
+        #97e4d3
+    );
+
+    color: #171717;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: all 0.2s ease;
+}
+
+.submitUsername:hover,
+.submitEmail:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.submitUsername.restricted,
+.submitEmail.restricted {
+    display: none;
+    pointer-events: none;
+}
+
+#submitPassBtn,
+#submitCurrentBtn,
+#updateBioBtn {
+    width: 36px;
+    height: 36px;
+
+    background: linear-gradient(
+        135deg,
+        #db5c9e,
+        #97e4d3
+    );
+
+    color: #1b1b1b;
+
+    border: none;
+    border-radius: 50%;
+
+    transition: 0.2s ease;
+}
+
+#submitPassBtn:hover,
+#submitCurrentBtn:hover,
+#updateBioBtn:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   PASSWORD SECTION
+========================================= */
+
+#changePasswordToggleId {
+    width: 220px;
+    height: 44px;
+
+    margin-top: 12px;
+
+    border: 1px solid rgba(151,228,211,0.2);
+    border-radius: 12px;
+
+    background: rgba(151,228,211,0.1);
+
+    color: #97e4d3;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: all 0.2s ease;
+}
+
+#changePasswordToggleId:hover {
+    background: rgba(151,228,211,0.2);
+    transform: translateY(-2px);
+}
+
+#changePasswordToggleId.hidden {
+    display: none;
+}
+
+#enterCurrentPassword {
+    width: 350px;
+    height: auto;
+}
+
+#enterCurrentPassword.active {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#enterCurrentPassword.hide {
+    display: none;
+}
+
+/* =========================================
+   ERROR MESSAGES
+========================================= */
+
+.thError,
+#passwordMismatch {
+    color: #ff8b9d !important;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   DASHBOARD SIDEBAR
+========================================= */
+
+
+#userDashId {
+    position: relative;
+    isolation: isolate;
+
+    width: 240px;
+    min-width: 240px;
+    height: 480px;
+
+    background: #171719;
+
+    border: 1px solid transparent;
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    box-shadow:
+        0 0 8px rgba(103, 255, 233, 0.20),
+        0 0 18px rgba(255, 174, 224, 0.15);
+}
+
+/* Neon gradient border */
+#userDashId::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        rgb(103, 255, 233),
+        rgb(255, 174, 224),
+        rgb(103, 255, 233)
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+#userDashId span {
+	font-family: 'Webdings';
+}
+
+.dashButton {
+    width: 200px;
+    height: 58px;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 0 22px;
+
+    background: #252528;
+
+    border: 1px solid transparent;
+    border-radius: 13px;
+
+    transition: all 0.2s ease;
+}
+
+.dashButton:hover {
+    background: #303034;
+    border-color: rgba(219,92,158,0.2);
+    transform: translateX(4px);
+}
+
+.innerContents {
+    font-family: 'Verdana', sans-serif;
+    font-size: 14px;
+
+    background: linear-gradient(
+        to right,
+        rgb(219,92,158),
+        rgb(151,228,211)
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#homeLogo,
+#searchLogo,
+#settingsLogo,
+#logOutLogo {
+    width: 35px;
+    margin-right: 20px;
+    font-size: 25px;
+    text-align: center;
+}
+
+/* =========================================
+   SEARCH MODAL
+========================================= */
+
+#searchBarContainer {
+    display: none;
+
+    position: fixed;
+    z-index: 900;
+
+    width: min(400px, 90vw);
+    height: 550px;
+
+    padding: 25px;
+
+    background: #1c1c1f;
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+
+    box-shadow: 0 20px 80px rgba(0,0,0,0.7);
+}
+
+#searchBarContainer.active {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+#searchHeader {
+    font-size: 35px;
+    background: linear-gradient(
+        to right,
+        #db5c9e,
+        #97e4d3
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#searchHeaderLogo {
+    font-size: 45px;
+    color: #db5c9e;
+}
+
+#searchBarId {
+    width: 300px;
+    height: 45px;
+
+    padding: 10px;
+
+    border: 1px solid #48484c;
+    border-radius: 12px;
+
+    background: #303034;
+    color: white;
+
+    text-align: center;
+    font-size: 15px;
+}
+
+#searchBarId:focus {
+    outline: none;
+    border-color: #db5c9e;
+}
+
+#searchResultsView {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.usernameSearch {
+    display: block;
+    max-height: 300px;
+    overflow-y: auto;
+
+    width: 100%;
+
+    background: transparent;
+    border: none;
+}
+
+.user-result {
+    width: 320px;
+    min-height: 70px;
+
+    padding: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: white;
+    background: #303034;
+
+    border-radius: 15px;
+    transition: 0.2s ease;
+}
+
+.user-result:hover {
+    background: #414147;
+    transform: translateY(-2px);
+}
+
+.searchProfilePic,
+.searchProfilePic img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.searchProfilePic img {
+    object-fit: cover;
+}
+
+.no-results {
+    color: #929099;
+    font-style: italic;
+}
+
+/* =========================================
+   BLACKOUT
+========================================= */
+
+#blackout {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.65);
+
+    display: none;
+    z-index: 10;
+}
+
+#blackout.active {
+    display: block;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .fullSettingsContainer {
+        flex-direction: column;
+        padding: 90px 15px 30px;
+        gap: 25px;
+    }
+
+    .userSettingsContainer {
+        width: 95%;
+        min-height: auto;
+        padding: 35px 15px;
+    }
+
+    #userDashId {
+        width: 95%;
+        min-width: 0;
+        height: auto;
+
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .dashButton {
+        width: 140px;
+        margin: 0;
+    }
+
+    #settingsHeader {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #changeUsernameContainer.active,
+    #changeEmailContainer.active {
+        width: min(350px, 90vw);
+    }
+
+    #changeBioTextArea {
+        width: 90%;
+    }
+
+    #enterCurrentPassword {
+        width: 100%;
+    }
+
+    #settingsLabels {
+        font-size: 14px;
+    }
+
+    .toggleDivs {
+        flex-wrap: wrap;
+    }
+
+    #userDashId {
+        gap: 8px;
+    }
+
+    .dashButton {
+        width: 125px;
+    }
+}

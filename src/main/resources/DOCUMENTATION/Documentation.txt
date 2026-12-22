@@ -1,0 +1,547 @@
+Nexcel Project Documentation and Progression
+
+! IMPORTANT NOTICE !
+- The month of August has been nothing but inconsistency on my coding sessions, due to different work schedule (8AM - 4PM), lack of sleep, and planning of the Vegas 2.0 Trip, where I would watch the Crawford and Canelo fight LIVE! 
+- I am aware that my future is very important, and in fact, my main priority right now, it is just one of those moments in sports where you JUST NEED TO BE THERE. NBA games? There will be almost game every other day soon as the season starts, plus you have two Los Angeles teams that you can go watch. Same applies to NFL, MLB, and NHL. There will be games to watch live almost everyday during the season. SuperBowl? Might be once in a lifetime, but just know there will always be one Superbowl every year. WWE? Monday Night, there will always be Raw. Friday Night, there will always be SmackDown. It's just a matter of traveling and knowing exactly where the event will take place. Boxing fight is different, specifically this upcoming fight. Canelo vs Crawford... We'll never know if we're gonna have a big boxing match like this in the future. We are talking about two generational greats here, okay? So yep. You can't miss that.
+
+| UPDATE ON THIS SITUATION |
+August 15 - 17
+- So within those days, I was just basically looking for hotels to stay at, and a fight ticket..
+- Luckily I have found a ticket already, and it's going to be on a very nice seat too! 
+- Also found a hotel that I am going to be staying at, and it'll be in Palms Resorts and Casino. It's off the strip.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+June 23, 2025:
+- So I finally got stared with my Nexcel project. The very first thing I did was to create a quick registration program in IntelliJ. No Spring, included, just Java just to understand repository, registration process, and etc..,
+- The project will be produced in STS environment only because of extensive Spring libraries in here and the ease of adding dependencies in this project.
+- So far, I have created 2 plain UIs: home page & registration page.
+- I am also able to map the links on the home page, where it the Sign Up link takes you to Sign Up Page.
+- I thought it is enough for now to set up the foundation of the web app, as I am still trying to structure the application before making impulsive decisions, hence today, I will start structuring the front end,
+instead of coding.
+
+? WHAT'S NEXT ?
+- After structuring the front end, will definitely do more back end coding, specifically security and database storage. Will also work on how the forms are being submitted, and more back end stuffs.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+June 24, 2025
+- So I downloaded PostgreSQL for database storage.
+- I had to double work on the registration logic. I realized that this is no longer a "just for test" kind of application, but rather, a future, groundbreaking, social media application... So instead of just storing data to a HashMap, we are going to actually use PostgreSQL at this moment...
+- So today, as of 10:12 PM, here's what I have done:
+	- Mapped the html pages.(home page, sign up page, and email confirmation page)
+	- Used Thymeleaf for web layout.
+	
+? WHAT'S NEXT ?
+- Inject PostgreSQL to application to store databases.
+- Layout the application with Spring security. Make sure the database is not accessible to anyone.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+June 25, 2025
+- Okayyy so today I had a very long day at work, all because I worked with < 3 hours of sleep or something, and when I got home, I literally am knocked out
+cold.
+- Spent about 4 hours on my computer, trying to connect the PostgreSQL to Nexcel. 
+- Today I am able to create a new database file in a different fashion. What I have learned from my school instructor is you can create them easily using 
+MySQL Workbench. What I learned today is creating a Table, Database and etc.., using a SQL Shell. 
+- I am also able to configure the server through YAML.
+- I also used JDBC for data persistence, because it provides a direct manipulation for your SQL database. 
+- With all these being said, I do see a step-up in my programming skills... and I take pride of this. Also thanks to ChatGPT for helping me decode an unfamiliar PostgreSQL.
+
+? WHAT'S NEXT ?
+- Try and work on database manipulation flow better. Email is on a different page and has a different controller, perhaps we can work on inserting it on the same table.
+- Start securing the application. Make sure the heavily fortify the database.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+June 26, 2025
+- Took a nap after a busy, but a great day at work soon as I got home. 
+- First thing I did today in my Nexcel application is to see if database is working fine, it turns out it didn't.
+
+! READ THIS SECTION !
+- I had forgotten to put the @ModelAttribute annotation as a parameter of a functions in my POST methods. It was supposed to be written as:
+->  public String saveUserAccount(@ModelAttribute("userAccount") UserAccount userAccount).
+Before hand, I had it written as:
+-> public String saveUser()
+------------------------
+- Spring Security has been implemented in to the project. Nothing complicated at the moment. Only configured the login credentials at the moment, where it would ask for a username and password before actually accessing the application.
+
+? WHAT'S NEXT ?
+- The foundation of Nexcel's back end is now complete, all it needs are the following:
+	* Storing an actual password value on the PostgreSQL, not as a text.
+	* Not duplicating user names in the database.
+	* Adding more security layers on the database.
+	* OPTIONAL: Creating a Database UI for convenience.
+		
+		-> Long story short, the back end aspect needs some serious configuration for better performance.
+
+- Get started with designing the front end:
+	* Use HTML and CSS for now. 
+		-> Work on positioning components first.
+		-> Add a link where it would take you to the user's profile, home page, and etc..,
+		-> In the near future, study Angular and TypeScript.
+			
+			WHY SUCH A VERBOSE LANGUAGE / FRAMEWORK?
+				~  Verbosity = statically typed, which makes it less prone to errors.
+							 = straight to the point commands, unlike Javascript, where the commands are loosely typed. 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+June 28, 2025
+- Tonight, I am able to connect the Nexcel Database to another Java project that I am creating, which is going to be the Database UI. 
+- At the moment, it just prints out all the users in the console if the method is being run on the Main method.
+- Did a little bit of coding for the UI, but tonight was mostly structuring/brainstorming.
+	* Although labeled as "optional" task, it is rather a required task now:
+		-> Will be a good head start on creating a dynamic user interface for the website.
+		-> Will help me revisit the Java Swing fundamentals.
+
+? WHAT'S NEXT ? 
+BACK END ASPECT:
+- Still, do the same tasks assigned on July 26, 2025 which are mainly just configuring the back end of the project for better flow and performance. This include:
+	-> Better database manipulation for Front End usage
+	-> Security layers
+	-> No duplicate credentials
+- Work on the Database UI using Java Swing, which will include the following:
+	-> CRUD operations
+	-> Sorting out by category (Alphabetical, Date, etc..,)
+
+FRONT END ASPECT:
+- Same tasks assigned on July 26, 2025, but will definitely take a pause on this until the Database UI is already set up.
+	-> Database UI will provide an easier access, and manipulation in the database aspect of the project.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+June 30, 2025
+- Today was HEAVY FRONT-END CONFIGURATION DAY:
+- Not only did I layout the components, I am also able to style it using CSS.
+- First time using TypeScript, and it was super frustrating, especially when you compile it and it creates another Javascript file, and now it gives you a redeclaration error.
+- All I did was follow ChatGPT step by step, and all I need really is to configure the tsconfig.json file.
+- Very productive day: frustrating and happy at the same time...
+
+? WHAT'S NEXT ? 
+FRONT END ASPECT:
+- Keep styling the website, make it more dynamic and interactive.
+- Learn more about TypeScript.
+	-> Still debating if I should get a book for this OR just do researches.
+- Finally, implement the great, legendary Angular Framework.
+	-> This, hopefully will cement myself as a Full Stack Developer (not a career, but just a self status)
+	-> This one, will definitely get a book.
+
+BACK END ASPECT:
+- Still, do the same tasks assigned on July 26, 2025 which are mainly just configuring the back end of the project for better flow and performance. This include:
+	-> Better database manipulation for Front End usage
+	-> Security layers
+	-> No duplicate credentials
+- Work on the Database UI using Java Swing, which will include the following:
+	-> CRUD operations
+	-> Sorting out by category (Alphabetical, Date, etc..,)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+July 01, 2025
+- Today was another HEAVY FRONT-END DAY:
+- Today I am able to design the registration form of the web application.
+- Spent most of my time today learning how to create my own button. 
+	-> Created a circle button, with arrow in it, literally using only HTML and CSS.
+	-> Gave it a little animation and interactivity by simply adding Transition function in the style.css file.
+- Still, I would say a very productive day, considering that I am not primarily a front end guy and have been studying Java and Spring at the same time.
+- AND FOR CONTEXT, I have been using VSCode because of its Go Live feature... so convenient especially for web design.
+
+
+? WHAT'S NEXT ?
+FRONT END ASPECT:
+- Just work on making the site a little dynamic using Typescript by loading the signUpPage into home(will soon to be named signInPage).
+
+BACK END ASPECT:
+- Still, do the same tasks assigned on July 26, 2025 which are mainly just configuring the back end of the project for better flow and performance. This include:
+	-> Better database manipulation for Front End usage
+	-> Security layers
+	-> No duplicate credentials
+- Work on the Database UI using Java Swing, which will include the following:
+	-> CRUD operations
+	-> Sorting out by category (Alphabetical, Date, etc..,)
+
+*ABOUT THE BACK END ASPECT: 
+		-> The back end took a little pause simply because I am trying to learn the front end world still...
+
+GENERAL KNOWLEDGE:
+- JULY 07, 2025: Will continue reading the last 8 chapters of Spring in Action. DEADLINE: July 16, 2025
+- Will definitely start reading book about Typescript and Angular, soon as I get back from the trip.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+July 02, 2025
+- Felt exhausted today at work, and thought I'd take an easy day today at coding. 
+	-> Just added some buttons on my Database UI.
+	-> Refined the DatabaseUI codes just a little (injecting Classes to avoid null errors).
+
+? WHAT'S NEXT ?
+FRONT END ASPECT:
+- Same as July 01, 2025.
+	-> Might be the last resort for the front end part for now, until I start reading Typescript and Angular
+
+BACK END ASPECT:
+- Still, do the same tasks assigned on July 26, 2025 which are mainly just configuring the back end of the project for better flow and performance. This include:
+	-> Better database manipulation for Front End usage
+	-> Security layers
+	-> No duplicate credentials
+- Work on the Database UI using Java Swing, which will include the following:
+	-> CRUD operations
+	-> Sorting out by category (Alphabetical, Date, etc..,)
+
+*ABOUT THE BACK END ASPECT: 
+		-> The back end took a little pause simply because I am trying to learn the front end world still...
+
+GENERAL KNOWLEDGE:
+- JULY 07, 2025: Will continue reading the last 8 chapters of Spring in Action. DEADLINE: July 16, 2025
+- Will definitely start reading book about Typescript and Angular, soon as I get back from the trip.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+July 03, 2025
+- Felt a little better today.
+- Today, I mainly worked on the Database UI, making it a fully functional CRUD program.
+	-> It removes a user.
+	-> It creates a user.
+	-> It shows all the users.
+	-> Only thing that is lacking at this point is editing the user <-
+
+? WHAT'S NEXT ?
+FRONT END ASPECT:
+- Same as July 01, 2025.
+	-> Might be the last resort for the front end part for now, until I start reading Typescript and Angular
+
+BACK END ASPECT:
+- Add more features on the Database UI; specifically sorting features.
+- Still, do the same tasks assigned on July 26, 2025 which are mainly just configuring the back end of the project for better flow and performance. This include:
+	-> Better database manipulation for Front End usage
+	-> Security layers
+	-> No duplicate credentials
+
+GENERAL KNOWLEDGE:
+- JULY 07, 2025: Will continue reading the last 8 chapters of Spring in Action. DEADLINE: July 16, 2025
+- Will definitely start reading book about Typescript and Angular, soon as I get back from the trip.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+July 04 and July 05, 2025
+- Didn't work on the project at all, but rather, just Data Structures and Algorithms practice.
+- On July 05, I am able to create a Linear Search algorithm.
+	-> By iterating through the list and using the CharSequence class, I am able to print out the names that contains those first two-three letters.
+
+? WHAT'S NEXT?
+- I would say just keep on practicing and studying Java's DSA (Data Structures and Algorithms) on July 06, as a final blow before going back to studying Spring in Action, and just pause on working on the project for now.
+- Continue Spring in Action Sixth Edition (Chapter 11)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 07, 2025
+- Started reading Spring in Action 6
+	-> Finished Chapter 11
+
+** NOTHING NEXCEL RELATED ARE DONE TODAY **
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 08, 2025 && July 09, 2025
+- Continued reading Spring in Action 6
+	-> Finished Chapter 12 and Chapter 13
+	-> The Taco-Cloud project currently stores databases on CassandraDB
+
+** NOTHING NEXCEL RELATED ARE DONE TODAY **
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 10 - July 12, 2025
+- FINISHED SPRING IN ACTION 6!!!!!!!!!!!
+
+? What's next ?
+
+-> Nexcel might be rebranded due to its tech-sounding name. It does not sound like a fitness social media site at all.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 13, 2025
+- took a little day off - 
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 14, 2025
+- Finally, back to project creation. Today was a Front End Heavy day to begin with.
+	-> Focused solely on creating a layout for the Main Feed
+
+? What's next ?
+-> Will get back to the back end aspect of the website the next day.
+	-> Will implement a Log In and Log Out logic.
+	-> Will definitely start learning Angular and TypeScript within a couple of days.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 15, 2025
+!! WE RUN INTO A BIG PROBLEM !!
+- It is giving me some sort of error, that says it could not find the class or something, but it is located inside, so I figured I rewrite the app.
+
+- NEVERMIND THAT. I am able to solve it, by simply replacing JDK 21 to JRE 23...
+- Today's back end test is an absolute failure...
+	-> Not able to implement the log in feature
+	-> Fixing the IDE to get it back to working normal took all my time.
+
+? What's Next ?
+-> Will definitely get back to Spring boot and master it once again.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 16 - July 20
+
+July 16 - I was closing that day. Soon as I got home, I ate my preworkout meal and hit the gym.
+	- No coding was done that day.
+
+July 17 - Worked 12P - 6P that day. Soon as I got home, I also ate my preworkout meal, did my laundry, and started packing.
+	- When I finished my workout, I finally finished my packing and slept for only 3 hours.
+	- No coding was done that day.
+
+July 18, 19, 20 - Las Vegas trip
+		- No coding was done those days.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 21, 2025
+- Officially came back to working on project after a three day trip to Vegas
+- Started really slow by working on the Log In logic. 
+- It all worked fine. By JDBCTemplate to avoid boilerplate code to persist database, it made the code more readable and easier to maintain.
+
+? What's Next ?
+-> More back end work, such as Log Out logic, posting, and etc..,
+-> Will begin TypeScript and Angular within a couple of days.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 24, 2025
+- I am aware that my coding session have been inconsistent due to work, exhaustion, gym and etc..,
+- Today I am only able to do a little bit of coding, as a beloved family of mine came over and started having a good chat.
+- Tried working on the Log in logic and here's how I would do it.
+	-> Created another table that will transfer the username credential from the users database when signed it. The table is derived from the use itself, and its called active_users table.
+
+? What's Next ?
+Same as ones from July 21,2025
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 27, 2025
+- It was a great coding session.
+- The Nexcel site undergoes through serious rebranding due to its high-end big tech company name.
+	-> Now the website will be called Sanctrum
+- I am able to migrate the user input into the active_user table, which will then further be utilized in the next coding sessions
+
+? What's next ?
+Work on Currently logged in logic
+TypeScript and Angular incoming.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 28, 2025
+- Got kind of a little stuck trying to solve the Currently logged in logic.
+	-> Today was not a successful coding day.
+? What's Next ?
+Still work on Currently logged in logic.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+July 30,2025
+- So instead of doing my own Log In logic, I tried incorporating the Spring Security instead... so directly from Spring Security, will be the Log In page...
+- Was not a successful day of coding either, as I am not able to proceed to the desired page after logging in.
+
+? What's Next ?
+Still work on Log In Logic, might honestly implement my own way...
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 1, 2025
+- TODAY I AM FINALLY ABLE TO MAP THE SIGN IN BUTTON CORRECTLY.... OH MY GOODNESS DEFINITELY ONE OF THE MOST FRUSTRATING DEBUGS I HAVE EVER DONE
+	-> Asked ChatGPT what was going on, and as I keep asking, I realized that the answers were becoming a loop.
+	-> By mapping the WebConfig class correctly, I am able to do it.
+
+? What's Next ?
+- Work on the Log Out Logic.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 2, 2025
+- Today, I am able to implement the Log Out logic.
+	-> Very simple to be honest. By simply adding .logout() function in a builder SecurityFilterChain class, I am able to implement the logout logic just like that.
+	-> Also, added a button in the HTML file.
+
+? What's Next ?
+- Parse the database from PostgreSQL and use those credentials instead for logging in.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 3, 2025
+- Today was a solid day for coding!!
+	-> Encoded the password, because Spring Security wouldn't just let me sign in with a password that looks like a regular String.
+	-> Finally used the credentials from the PostgreSQL database to log in and out, USING A SPRING SECURITY BTW.
+	-> Simple, but I am able to make the Username on the mainFeed of the client appear below the profile picture.
+
+? What's Next ?
+- Create a userProfile.html page
+	-> Will involve a following button to see each other's posts. 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 4, 2025
+- No coding done today, because it was just mostly laying out the Profile page foundation.
+- We are undergoing through another rebrand again... this project might be called timeFrame.
+	-> It will be a very simple social media app that will basically be about your OWN history.
+		-> On your profile, there will be years to click, and when that year is clicked, it will show all the events that happened that year to your life NOT when the content is uploaded.
+? What's Next ?
+- Execute today's brainstorm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 6, 2025
+- Today we are able to execute a little bit of what I brainstormed the other night.
+	-> Lay out the profile page
+		- hovering
+		- component placement
+? What's Next ?
+- Configure the profile page even more
+	-> Parse databases into the UI
+		- profile picture
+		- username
+		- posts
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 7, 2025
+- Today, very minimal coding were done.
+	-> Created a Profile Page controller, that will show the profilePage.html. Also in that controller, it also shows which user is currently logged in.
+- Today was another brainstorm session on how a database must be structured.
+	-> Will implement Arrays[] in PostgreSQL table for scalability and a much more organized schemas.
+	-> Media posts cannot be stored in the PostgreSQL database, as it may hinder the overall performance and maintainability of the program. Instead, will use Amazon S3 (only because it is widely used) and track it using PostgreSQL
+		- Media posts might not be implemented at the moment due to another learning curve (Amazon S3).
+
+- EMOTIONAL MOMENT ALERT - 
+	-> The fire is finally back... lately it was fading away but no we are sooooo back!
+
+? What's Next ?
+- Execute today's brainstorm for tomorrow.
+- Soon, implement Angular and Typescript
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 9, 2025 (1 AM Midnight Coding Session)
+- Had a great 3 hour coding session tonight! ***
+
+- Tonight was front-end heavy day for coding:	
+	-> Created a status <textarea> for users to post a status OR text content
+	-> Today was also I used TypeScript the most. Mainly used it for UI features, specifically hiding and showing some components when clicked.
+
+** YEP THE FIRE IS BURNING HOTTER THAN EVER **
+
+? What's Next ?
+- Work on the backend on how the status post will be processed.
+- Most likely will create a database for content posting and user interaction with another user
+- Create a UI box that will be posted on the Feed Cell
+	-> Will Contain the following
+		- Username
+		- Profile Picture
+		- Date posted
+		- The status itself
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 10, 2025 (Started at 6AM)
+- Today was another great day for coding.
+- Half of 2 hours were mostly reconfiguring the UI of the mainFeed.html
+	-> Created a post container, which includes:
+		- Profile picture
+		- Username
+		- Content posted
+		- User interactions: Like and Comment
+		- Comment section
+- Using TypeScript, I am able to make the comment section a VERRYYYY LITTLE INTERACTIVE....
+	-> Every time the triangle next to the Comment header is pressed, it shows the comments section and the triangle turns upward, meaning that the comments section is ready to be closed.
+- The last 2 hours (starting from 8PM) is mainly focused on brainstorming and modeling the database
+	-> Will implement new practices and new data types, mainly Array[] in the PostgreSQL 
+		- This will help reorganize the database model.
+
+? What's Next ?
+- Reconfigure the existing model
+	- Add more tables and data types
+- Still will undergo through some remodeling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 13, 2025
+- A little Spring boot / back end refresher, so no hardcore coding done today.
+
+? What's Next ?
+- Step by step solve the problem to build a dynamic system.
+	-> Will obviously get started with posting status...
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 14, 2025
+- A little Spring boot / back end refresher, so no hardcore coding done today.
+	-> Today, I am able to recalibrate the buttons on mainFeed.html
+
+
+? What's Next ?
+- Step by step solve the problem to build a dynamic system.
+	-> Will obviously get started with posting status...
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 18, 2025
+- First day back again after about 4 day break.
+- No hard coding today, just a little refresher.
+	-> Able to recalibrate the status posting and print the status on the console every time the post button is clicked.
+- Felt a little sluggish after working
+- Still feeling excited for the Vegas trip
+
+? What's Next ?
+- Finish the posting logic.
+- Design the database.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 19, 2025
+- Today, I am able to design the database, but further modifications are needed.
+- Felt really exhausted today, and ended up not having a good coding session.
+
+? What's Next ?
+- Same as Aug 18.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 21, 2025
+- So today, I am able to store the post created by the user on the database.
+	- By creating an array[] type in PostgreSQL, I see the scalability and organization of database implementing this practice.
+
+? What's Next ?
+- Finish up the full post logic by applying the front end aspect of it too.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 22, 2025 
+- So today is an okay coding session. I am able to manipulate the content inside an array[]type so it can be posted as a status.
+- Also came to a realization that it makes the whole programming a little complicated, not to mention all the broilerplate codes and the unscalability it creates.
+- Came to a realization that it'll be better to have a separate table that will handle all the post logics, including the username itself, and the post.
+
+? What's Next ?
+- Create a table that will handle all the post logic.
+- Maybe include the comment logic too?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 23, 2025
+- Today I am able to create a new table that will be used for posting. 
+	- This will help with scalability, maintainability, efficieny, and a modern dynamic front end page.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 24, 2025
+- So today, I am able to write a code that will populate the whole table, which consists of the following:
+	- Username
+	- Status post
+	- Date
+	- Time
+- With the help of Spring Security for easier login, and JDBCTemplate for parsing the database easier, I am able to puzzle out the problem in a short amount of time (with a little bit of ChatGPT for unfamiliar libraries/classes from Spring framework)
+
+? What's Next ?
+- The next agenda will be a front-end focused posting.
+	- Parsing the database from the contents_table Table.
+	- Using TypeScript to implement the proper-posting logic / stacking DIVS on top of each other.
+	- More and more front end!!
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 26 (Evening) and August 27 (Midnight)
+- So today, I am able to finally make the database and the flow of input smooth.
+	-> By replacing the array[] with ID instead, it made the back end so much easy to understand, making the front end process of the project easy to manage as well.
+- Basically today was recalibrating the flow of how a database and input will be delivered to the tables.
+? What's Next ? 
+FRONT END POST NOOOOOOOW
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 27, 2025
+- The full post logic is already functional now! Although it needed some serious recalibration, at this point, what matters more is the functionality and logic being applied.
+	-> Using Spring framework and its JDBC Template, we are able to manipulate the database from SQL easily, without no broiler plate code.
+	-> Not as dynamic and functional, simply because it still needed to be refreshed for a new post to be shown on the feed.
+
+? What's Next ?
+- Focus on how the post will be shown on the profile
+- Definitely take a break from all that boredom for now by simply designing and rebranding the project.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 28, 2025
+- Nothing really hardcore today. Just an easy front end design and rebranding...
+? What's Next ?
+- Work on profile page.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+August 30 and 31, 2025
+- Worked on the comments section of the post container in the main feed.
+- Tried designing the profile too and parsing all the data from the database, but was not successful.
+
+? What's Next ?
+- Still profile page... specifically parsing and manipulating the data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+September 1 and 2, 2025
+- The parsing of the database into the profile page is successful!
+- Styling has been done has well
+
+? What's Next ?
+- Work on interaction
+- Enhance the database manipulation by utilizing TypeScript
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+September 16, 2025
+- So today is the day I opened the documentation note again.
+- Was also distracted before the fight night which was held on Sept 13.
+- So far, the comment logic has been implemented just fine.
+
+? What's Next ? 
+- Focus on interacting with another user: follow/friend requests, and messaging specifically.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+October 5, 2025
+- Instagram has been really time consuming to me. I am guilty about this and I take myself accountable for everything that has never been done towards this project.
+- But regardless, we have implemented the blueprint of a Following logic.
+
+? What's Next ?
+- Bro. Just lock tf in.
+
+
+
+

@@ -1,0 +1,49 @@
+
+******
+UPDATED LoadContent Snippet
+***********
+async function loadContent(): Promise<void> {
+  const res = await fetch('/api/contents');
+  const contents = await res.json();
+
+  feedContainer.innerHTML = '';
+
+  // group by postId
+  const contentMap = new Map<number, any[]>();
+
+  contents.forEach((item: any) => {
+    if (!contentMap.has(item.postId)) {
+      contentMap.set(item.postId, []);
+    }
+    contentMap.get(item.postId)?.push(item);
+  });
+
+  contentMap.forEach((items, postId) => {
+    const postEl = document.createElement('div');
+    postEl.classList.add('postContent');
+
+    postEl.innerHTML = `
+      <div class="userPostContainer">
+        <div class="carousel"></div>
+      </div>
+    `;
+
+    const carousel = postEl.querySelector('.carousel') as HTMLDivElement;
+
+    // ✅ sort by sequence
+    items.sort((a, b) => a.sequenceNumber - b.sequenceNumber);
+
+    items.forEach((content) => {
+      const contentEl = document.createElement('div');
+      contentEl.classList.add('.item');
+
+      // ✅ THIS is why nothing showed before
+      contentEl.textContent = content.contentType;
+
+      carousel.appendChild(contentEl);
+    });
+
+    feedContainer.appendChild(postEl);
+  });
+}
+******************************************************************

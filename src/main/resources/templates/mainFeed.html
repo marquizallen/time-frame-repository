@@ -1,0 +1,116 @@
+ <!DOCTYPE html>
+<html lang="en" 
+ xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+	<meta name="_csrf" th:content="${_csrf.token}">
+	<meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Main Feed</title>
+    <link rel="stylesheet" href="/styling/mainFeedStyling.css">
+</head>
+<body id="mainFeedContainer" style="
+background-color: rgb(11, 11, 11);
+margin: 0%;">
+		
+<!---	<h1 id="header">Time Frame®</h1> -->
+	
+  
+    <header class="userHeader">
+		
+		<div id="userAndPic">
+			<div class="profilePicture" id="profilePicture">
+				<img id="profileImage" alt="Profile Image">
+			</div>
+			<a href="/profile" class="username" th:text="*{username}" id="usernameId">Username</a> <br>
+		</div> 		
+				
+		<div class="contentMenuSelection" id="contentMenuSelection">						
+			<button id="createStatus" class="createBtn"></button>					
+			<button id="createMedia" class="createBtn"></button>			
+			<input type="file" id="fileInput" accept="image/*" style="display:none" >					
+		
+		</div>
+	
+		<div id="searchDiv">
+			<input id="searchBarId" type="text" placeholder="Search..."><br>   
+			<div id="usernameResults" class="usernameSearch"></div>
+		</div>
+	
+
+			
+		<div id="usernav">
+			<button id="homeLogo" class="innerContents"></button>								
+			<button id="settingsLogo" class="innerContents"></button>										
+			
+			<form id="logoutForm" th:action="@{/logout}" method="post">						
+				<button id="logOutLogo" class="innerContents"></button>									
+			</form>
+		</div>	
+	
+	</header>	  
+	
+	<main class="feedCell">
+        <div class="feedContainer" id="feedContainer">
+             Posts will be dynamically inserted here 
+        </div><br>
+    </main>
+	
+<!---
+ 
+    <div id="searchBarContainer">
+		<label id="searchHeader">Search</label>
+		<label id="searchHeaderLogo"></label> <br> <br>
+		<div id="searchResultsView">
+        <input id="searchBarId" type="text" placeholder="Search..."><br>
+        <div id="usernameResults" class="usernameSearch">
+		
+		</div>
+		</div>
+    </div>
+</div>
+
+ -->
+	<div id="statusPostContainer">
+	<textarea class="statusTextArea" id="statusInput" placeholder="What's on your mind?"></textarea><br>
+	<button type="submit" id="postButton">Post</button>
+    <button type="button" id="cancelButton">Cancel</button> 
+  	</div>
+	
+
+     <div class="draftContainerPositioning">	
+		<div id="draftContainerId" class="draftContainer">
+			 Draft contents wll be inserted here 
+		</div>
+		<div id="moreSection" style="margin-left: 20px">       
+			<button id="cancelDraft">x</button>        
+			<button id="moreCreateStatus" class="moreContent"></button>    
+			<button id="moreCreateMedia" class="moreContent"></button> 
+			<button id="showFinalizeContentId">✓</button>	
+		</div>		
+	</div>
+
+	
+	 	 
+	<div id="finalizeContentId" class="finalizeContent">
+		<label>Select Time Frame: </label>
+		
+		
+		<br>
+        <textarea id="titleInputId" class="titleInput" placeholder="Add a title (optional)"></textarea><br>
+        <button id="postContentId">Post Content</button> 
+        <button id="cancelButtonId"> Cancel </button>	
+	</div>
+
+	
+	<div id="moreStatusContainer">
+		<textarea class="statusTextArea" id="moreStatusInput" placeholder="What's on your mind?"></textarea><br>
+		<button type="submit" id="morePostButton">Post</button>
+		<button type="button" id="moreStatusCancel">Cancel</button> 		
+	</div> 
+     TypeScript Script -->
+    <script src="display/mainFeed.js" defer></script>
+	<script src="script/mainFeed_script.js"></script>
+	<script src="display/userSearch.js" defer></script>
+
+</body>
+</html>
